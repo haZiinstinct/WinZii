@@ -541,3 +541,19 @@ function Invoke-WzChkdsk {
     Write-WzLog $summary -Level $(if ($ok) { 'Ok' } else { 'Warn' })
     return [pscustomobject]@{ Success = $ok; RebootRequired = ($result.ExitCode -eq 2); Summary = $summary }
 }
+
+function New-WzBatteryReport {
+    <#
+    .SYNOPSIS
+        Akkubericht von Windows. Auf Desktop-PCs ohne Akku entfällt er.
+    #>
+    $outFile = Join-Path (Get-WzReportDir) "akku-$(Get-Date -Format 'yyyy-MM-dd_HHmm').html"
+    $result = Invoke-WzProcess -FilePath 'powercfg.exe' -Arguments "/batteryreport /output `"$outFile`"" -TimeoutSeconds 120
+
+    if ($result.ExitCode -eq 0 -and (Test-Path -LiteralPath $outFile)) {
+        Write-WzLog (Get-WzText 'diag.logBatteryReport' @{ datei = $outFile }) -Level Ok
+        return $outFile
+    }
+    Write-WzLog (Get-WzText 'diag.logNoBattery') -Level Info
+    return $null
+}

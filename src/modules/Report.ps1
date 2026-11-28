@@ -258,6 +258,10 @@ function New-WzDiagReport {
             $systemRows += "$(Get-WzText 'rep.rowActivation')|$($security.Activation)|$activationKind"
             $systemRows += "$(Get-WzText 'rep.rowDefender')|$($security.Defender)|$(if ($security.DefenderOk) { 'ok' } else { 'warn' })"
         }
+        if ($info.Battery -and $info.Battery.Present) {
+            $batKind = if ($null -ne $info.Battery.WearPercent -and $info.Battery.WearPercent -ge 40) { 'warn' } else { 'ok' }
+            $systemRows += "$(Get-WzText 'rep.rowBattery')|$($info.Battery.Verdict)|$batKind"
+        }
         if ($info.PendingReboot) {
             $systemRows += "$(Get-WzText 'rep.rowReboot')|$(Get-WzText 'rep.valRebootPending' @{ grund = $info.PendingReboot })|warn"
         }
@@ -473,6 +477,9 @@ function Get-WzSystemRecommendations {
     $hasSsd = [bool]($disks | Where-Object { $_.MediaType -eq 'SSD' })
     if ($hasHdd -and -not $hasSsd) {
         $result += @{ Kind = 'info'; Text = (Get-WzText 'rep.recNoSsd') }
+    }
+    if ($Info.Battery -and $Info.Battery.Present -and $null -ne $Info.Battery.WearPercent -and $Info.Battery.WearPercent -ge 40) {
+        $result += @{ Kind = 'warn'; Text = (Get-WzText 'rep.recBattery' @{ prozent = [int]$Info.Battery.WearPercent }) }
     }
     if ($Info.RamTotalBytes -gt 0 -and $Info.RamTotalBytes -lt 8GB) {
         $free = $Info.RamSlots - $Info.RamSlotsUsed

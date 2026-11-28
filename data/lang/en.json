@@ -56,8 +56,8 @@
     "keysApps": "winget install update upgrade browser tools",
     "keysAutostart": "startup, programs that start with Windows, sign-in, slow start",
     "keysCleanup": "disk space, caches, recycle bin, Windows.old, browser cache, clean up",
-    "keysDashboard": "overview, hardware, serial number, activation, BitLocker, network",
-    "keysDiagnostics": "events crashes bluescreen boot time SMART sfc dism chkdsk stress test",
+    "keysDashboard": "overview, hardware, serial number, activation, BitLocker, battery, network",
+    "keysDiagnostics": "errors, crashes, bluescreen, events, boot time, sfc, DISM, chkdsk, SMART, stress test, battery report",
     "keysDrivers": "drivers, device manager, error code, driver backup, vendor, Update Catalog",
     "keysOffice": "Microsoft 365, Office, LibreOffice, deployment tool, licence",
     "keysOptimizer": "tweaks, telemetry, privacy, speed, power plan, harden security, macros, SmartScreen",
@@ -515,7 +515,17 @@
     "userTaskTimeout": "The step in the user's account did not return within {sekunden} s.",
     "workgroup": "Workgroup {name}",
     "xamlLoadFailed": "XAML '{datei}' could not be loaded: {grund}",
-    "xamlNotFound": "XAML file not found: {pfad}"
+    "xamlNotFound": "XAML file not found: {pfad}",
+    "batteryNone": "no battery present",
+    "batteryDischarging": "on battery",
+    "batteryAc": "plugged in",
+    "batteryFull": "fully charged",
+    "batteryCharging": "charging",
+    "wearOk": "{prozent} % wear — the battery is fine",
+    "wearWeak": "{prozent} % wear — noticeably weaker, but usable",
+    "wearReplace": "{prozent} % wear — worth replacing",
+    "wearUnknown": "Battery present, but reports no capacity",
+    "logBatteryReport": "Battery report could not be read: {grund}"
   },
   "auto": {
     "actionDisabled": "disabled",
@@ -713,7 +723,12 @@
     "usedPercent": "{prozent} % in use",
     "windowsEyebrow": "// WINDOWS",
     "wingetAvailable": "available",
-    "wingetMissing": "missing — can be set up"
+    "wingetMissing": "missing — can be set up",
+    "lblBattery": "Battery",
+    "batteryLost": "{prozent} % of capacity lost",
+    "batteryLostDetail": "{prozent} % wear · {aktuell} / {soll} Wh",
+    "lblBatteryCharge": "Charge",
+    "batteryCycles": "{anzahl} cycles"
   },
   "diag": {
     "analysing": "analysing...",
@@ -829,7 +844,13 @@
     "unitSeconds": "seconds",
     "unitYears": "years",
     "unknownEventTitle": "{anbieter} — Event ID {id}",
-    "wearCaption": "{prozent} % of write cycles used"
+    "wearCaption": "{prozent} % of write cycles used",
+    "btnBattery": "Battery report",
+    "taskBattery": "Battery report",
+    "noBatteryTitle": "No battery",
+    "noBatteryMessage": "This PC has no battery — so a report is not possible.",
+    "logBatteryReport": "Battery report created: {datei}",
+    "logNoBattery": "No battery present, or the report could not be created."
   },
   "drv": {
     "actionCatalog": "Driver for {geraet} installed from the Update Catalog",
@@ -1636,7 +1657,9 @@
     "valRam": "{groesse} ({prozent} % in use)",
     "valRebootPending": "pending ({grund})",
     "valWindows": "{name} {version} (build {build})",
-    "valWlanSaved": "{anzahl} saved"
+    "valWlanSaved": "{anzahl} saved",
+    "rowBattery": "Battery",
+    "recBattery": "The battery has lost {prozent} % of its capacity. Replacing it brings the running time back."
   },
   "rest": {
     "actionDrives": "{anzahl} network drive(s) reconnected",

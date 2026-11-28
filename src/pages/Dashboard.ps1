@@ -105,6 +105,32 @@ function Write-WzDashboardCards {
     }
     [void]$rows.Children.Add((New-WzInfoRow (Get-WzText 'dash.lblChassis') `
         $(if ($Info.IsLaptop) { Get-WzText 'dash.chassisNotebook' } else { Get-WzText 'dash.chassisDesktop' })))
+    if ($Info.Battery -and $Info.Battery.Present) {
+        $batteryKind = if ($null -eq $Info.Battery.WearPercent) { 'normal' }
+                       elseif ($Info.Battery.WearPercent -ge 40) { 'warn' }
+                       elseif ($Info.Battery.WearPercent -lt 20) { 'ok' }
+                       else { 'normal' }
+        [void]$rows.Children.Add((New-WzInfoRow (Get-WzText 'dash.lblBattery') $Info.Battery.Verdict -Kind $batteryKind))
+        if ($null -ne $Info.Battery.WearPercent) {
+            $caption = if ($Info.Battery.DesignmWh -gt 0 -and $Info.Battery.FullmWh -gt 0) {
+                Get-WzText 'dash.batteryLostDetail' @{
+                    prozent = [int]$Info.Battery.WearPercent
+                    aktuell = (Format-WzNumber ($Info.Battery.FullmWh / 1000))
+                    soll    = (Format-WzNumber ($Info.Battery.DesignmWh / 1000))
+                }
+            } else {
+                Get-WzText 'dash.batteryLost' @{ prozent = [int]$Info.Battery.WearPercent }
+            }
+            [void]$rows.Children.Add((New-WzMeter -Percent ([int]$Info.Battery.WearPercent) -Caption $caption))
+        }
+        $chargeParts = @()
+        if ($null -ne $Info.Battery.ChargePercent) { $chargeParts += "$($Info.Battery.ChargePercent) %" }
+        if ($Info.Battery.StatusText) { $chargeParts += $Info.Battery.StatusText }
+        if ($Info.Battery.CycleCount -gt 0) { $chargeParts += Get-WzText 'dash.batteryCycles' @{ anzahl = $Info.Battery.CycleCount } }
+        if ($chargeParts.Count -gt 0) {
+            [void]$rows.Children.Add((New-WzInfoRow (Get-WzText 'dash.lblBatteryCharge') ($chargeParts -join ' · ')))
+        }
+    }
 
     Write-WzDashboardDevices -Info $Info
 

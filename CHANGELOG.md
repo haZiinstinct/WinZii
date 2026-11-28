@@ -5,6 +5,17 @@ Alle nennenswerten Änderungen an WinZii. Die Fassungen folgen
 
 ## [Unveröffentlicht]
 
+### Neu
+
+- **Akku-Check für Laptops wieder an Bord — und erweitert:** Das Dashboard
+  zeigt auf Laptops automatisch Akkuverschleiß (mit Balken und aktueller vs.
+  Auslegungskapazität in Wh), Ladestand samt Betriebsart (lädt / Akkubetrieb /
+  Netzbetrieb / voll) sowie die Ladezyklen (`BatteryCycleCount` bzw.
+  Fallback über `powercfg /batteryreport`). Desktops ohne Akku bleiben
+  vollständig unberührt. Ab 40 % Verschleiß erscheint ein Hinweis auf dem
+  Dashboard; auf der Diagnose-Seite öffnet der Knopf **»Akkubericht«** per
+  1-Klick den ausführlichen Windows-Akkubericht.
+
 ## [0.8.0] — 2026-11-27
 
 Schlank, schnell, telemetriefrei — und jeder Handgriff sitzt. WinZii 0.8.0

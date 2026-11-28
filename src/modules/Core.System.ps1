@@ -152,6 +152,9 @@ function Get-WzSystemInfo {
         if ($board) { $info.BaseBoard = "$($board.Manufacturer) $($board.Product)".Trim() }
     } catch { }
 
+    # --- Akku (nur auf Geräten mit Akku relevant; Desktops bleiben unberührt) --
+    $info.Battery = Get-WzBatteryHealth
+
     # --- Laufwerke --------------------------------------------------------
     $info.Volumes = @()
     try {
@@ -377,6 +380,175 @@ function Get-WzUsableSerial {
     if ($trimmed -match '^(To be filled by O\.E\.M\.|System Serial Number|Default string|None|0+|\.+)$') { return '' }
     if ($trimmed.Length -lt 3) { return '' }
     return $trimmed
+}
+
+function Get-WzBatteryHealth {
+    <#
+    .SYNOPSIS
+        Akkuzustand, Verschleiß, Ladestand und Zyklenzahl — auf Laptops die
+        wichtigste Kennzahl für die Laufzeit.
+    .DESCRIPTION
+        Verschleiß = 1 - (heutige volle Ladung / Auslegungskapazität). Der
+        powercfg-Bericht enthält dieselbe Angabe, aber vergraben in mehreren
+        Bildschirmseiten HTML.
+
+        Gefragt werden drei Quellen, weil keine für sich verlässlich ist:
+        BatteryStaticData steigt auf manchen Notebooks mit einem
+        WMI-Providerfehler aus (»Allgemeiner Fehler«), Win32_Battery lässt
+        DesignCapacity dort leer, und BatteryFullChargedCapacity kennt die
+        Auslegung gar nicht. Desktops ohne Akku kehren sofort ohne
+        powercfg-Aufruf mit Present = $false zurück.
+    #>
+    $result = [pscustomobject]@{
+        Present       = $false
+        WearPercent   = $null
+        HealthPercent = $null
+        DesignmWh     = 0
+        FullmWh       = 0
+        ChargePercent = $null
+        StatusText    = ''
+        CycleCount    = 0
+        Verdict       = (Get-WzText 'core.batteryNone')
+    }
+
+    $static = @()
+    $full = @()
+    $cycles = @()
+    try { $static = @(Get-CimInstance -Namespace root\wmi -ClassName BatteryStaticData -ErrorAction Stop) } catch { }
+    try { $full = @(Get-CimInstance -Namespace root\wmi -ClassName BatteryFullChargedCapacity -ErrorAction Stop) } catch { }
+
+    $battery = $null
+    try {
+        $battery = Get-CimInstance -Query 'SELECT EstimatedChargeRemaining,BatteryStatus FROM Win32_Battery' -ErrorAction Stop |
+            Select-Object -First 1
+    } catch { }
+
+    # Kein Akku ist nur dann kein Akku, wenn ihn keine der drei Quellen kennt.
+    if ($static.Count -eq 0 -and $full.Count -eq 0 -and -not $battery) { return $result }
+
+    $result.Present = $true
+    if ($battery) {
+        if ($null -ne $battery.EstimatedChargeRemaining) {
+            $result.ChargePercent = [math]::Max(0, [math]::Min(100, [int]$battery.EstimatedChargeRemaining))
+        }
+        $result.StatusText = switch ([int]$battery.BatteryStatus) {
+            1 { Get-WzText 'core.batteryDischarging' }
+            2 { Get-WzText 'core.batteryAc' }
+            3 { Get-WzText 'core.batteryFull' }
+            { $_ -in 6, 7, 8, 9 } { Get-WzText 'core.batteryCharging' }
+            default { '' }
+        }
+    }
+    if ($static.Count -gt 0) { $result.DesignmWh = [int]($static | Measure-Object -Property DesignedCapacity -Sum).Sum }
+    if ($full.Count -gt 0) { $result.FullmWh = [int]($full | Measure-Object -Property FullChargedCapacity -Sum).Sum }
+
+    try { $cycles = @(Get-CimInstance -Namespace root\wmi -ClassName BatteryCycleCount -ErrorAction Stop) } catch { }
+    if ($cycles.Count -gt 0) {
+        $cycleSum = [int]($cycles | Measure-Object -Property CycleCount -Sum).Sum
+        if ($cycleSum -gt 0) { $result.CycleCount = $cycleSum }
+    }
+
+    # Fehlt eine der beiden Kapazitäten, steht sie im powercfg-Bericht.
+    if ($result.DesignmWh -le 0 -or $result.FullmWh -le 0) {
+        $report = Get-WzBatteryReportCapacities
+        if ($report) {
+            if ($result.DesignmWh -le 0) { $result.DesignmWh = $report.DesignmWh }
+            if ($result.FullmWh -le 0) { $result.FullmWh = $report.FullmWh }
+            if ($result.CycleCount -le 0 -and $report.CycleCount -gt 0) { $result.CycleCount = $report.CycleCount }
+        }
+    }
+
+    if ($result.DesignmWh -gt 0 -and $result.FullmWh -gt 0) {
+        # Neue Akkus melden gern mehr als die Auslegungskapazität — ein
+        # negativer Verschleiß wäre Unsinn, also auf 0..100 begrenzen.
+        $wear = [int][math]::Round((1 - ($result.FullmWh / $result.DesignmWh)) * 100)
+        $result.WearPercent = [math]::Max(0, [math]::Min(100, $wear))
+        $result.HealthPercent = 100 - $result.WearPercent
+        $result.Verdict = if ($result.WearPercent -lt 20) {
+            Get-WzText 'core.wearOk' @{ prozent = $result.WearPercent }
+        } elseif ($result.WearPercent -lt 40) {
+            Get-WzText 'core.wearWeak' @{ prozent = $result.WearPercent }
+        } else {
+            Get-WzText 'core.wearReplace' @{ prozent = $result.WearPercent }
+        }
+    } else {
+        $result.Verdict = Get-WzText 'core.wearUnknown'
+    }
+
+    return $result
+}
+
+function Get-WzBatteryReportCapacities {
+    <#
+    .SYNOPSIS
+        Auslegungs-, Ladekapazität und Zyklenzahl aus dem powercfg-Akkubericht.
+    .NOTES
+        Ausweichweg für Geräte, deren WMI die Auslegungskapazität verschweigt.
+        Der Bericht kostet eine knappe Sekunde — deshalb einmal je Sitzung.
+    .OUTPUTS
+        PSCustomObject mit DesignmWh, FullmWh und CycleCount, oder $null
+    #>
+    if ($script:WzBatteryReportChecked) { return $script:WzBatteryReportCapacities }
+    $script:WzBatteryReportChecked = $true
+    $script:WzBatteryReportCapacities = $null
+
+    $file = Join-Path ([IO.Path]::GetTempPath()) "winzii-akku-$PID.html"
+    try {
+        $run = Invoke-WzProcess -FilePath 'powercfg.exe' `
+            -Arguments "/batteryreport /output `"$file`"" -TimeoutSeconds 30
+        if ($run.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $file)) { return $null }
+
+        $html = [IO.File]::ReadAllText($file, [Text.Encoding]::UTF8)
+        $design = Read-WzBatteryReportValue -Html $html -Labels @(
+            'DESIGN CAPACITY', 'KONSTRUKTIONSKAPAZITÄT', 'ENTWURFSKAPAZITÄT')  # lang-ok: Suchbegriffe im powercfg-Bericht
+        $charged = Read-WzBatteryReportValue -Html $html -Labels @(
+            'FULL CHARGE CAPACITY', 'VOLLLADUNGSKAPAZITÄT')  # lang-ok: Suchbegriffe im powercfg-Bericht
+        $cycleCount = Read-WzBatteryReportValue -Html $html -Labels @(
+            'CYCLE COUNT', 'ZYKLUSANZAHL', 'LADEZYKLEN')  # lang-ok: Suchbegriffe im powercfg-Bericht
+
+        if ($design -gt 0 -or $charged -gt 0 -or $cycleCount -gt 0) {
+            $script:WzBatteryReportCapacities = [pscustomobject]@{
+                DesignmWh  = $design
+                FullmWh    = $charged
+                CycleCount = $cycleCount
+            }
+        }
+    } catch {
+        Write-WzLog (Get-WzText 'core.logBatteryReport' @{ grund = $_.Exception.Message.Split([char]10)[0] }) -Level Info
+    } finally {
+        Remove-Item -LiteralPath $file -Force -ErrorAction SilentlyContinue
+    }
+
+    return $script:WzBatteryReportCapacities
+}
+
+function Read-WzBatteryReportValue {
+    <#
+    .SYNOPSIS
+        Eine Kennzahl (Kapazität oder Zyklen) aus dem HTML des Akkuberichts.
+    .NOTES
+        Die Beschriftung ist je nach Windows-Sprache deutsch oder englisch, die
+        Zahl je nach Kultur mit Punkt oder Komma gruppiert (»80.256 mWh«) —
+        deshalb bleibt vom Zellinhalt nur die Ziffernfolge übrig.
+
+        Der Anker <span class="label"> ist wichtig: Dieselben Wörter stehen
+        weiter unten noch einmal als Spaltenüberschriften der Verlaufstabelle,
+        dort aber ohne diese Auszeichnung.
+    #>
+    param(
+        [Parameter(Mandatory = $true)][string]$Html,
+        [Parameter(Mandatory = $true)][string[]]$Labels
+    )
+
+    foreach ($label in $Labels) {
+        $pattern = '<span class="label">\s*' + [regex]::Escape($label) + '\s*</span>\s*</td>\s*<td[^>]*>([^<]*)'
+        $match = [regex]::Match($Html, $pattern, [Text.RegularExpressions.RegexOptions]::IgnoreCase)
+        if (-not $match.Success) { continue }
+
+        $digits = $match.Groups[1].Value -replace '[^\d]', ''
+        if ($digits) { return [int]$digits }
+    }
+    return 0
 }
 
 function Get-WzSecurityInfo {
@@ -852,6 +1024,7 @@ function Get-WzInteractiveProfile {
     $script:WzInteractiveProfileChecked = $true
     $script:WzInteractiveProfile = $null
 
+    if (-not (Get-Command Get-WzInteractiveUserSid -ErrorAction SilentlyContinue)) { return $null }
     $sid = Get-WzInteractiveUserSid
     if (-not $sid) { return $null }
 

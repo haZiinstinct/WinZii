@@ -19,8 +19,8 @@ $syncHash.LogEntries = [Collections.ArrayList]::Synchronized((New-Object Collect
 $syncHash.DryRun = $false
 $syncHash.Language = 'de'
 
-foreach ($modul in 'Core.Paths', 'Core.Logging', 'Core.Json', 'Core.I18n', 'Core.Version', 'Core.Palette',
-    'Report', 'AiRemoval', 'Toolbox', 'Autostart', 'HealthCheck', 'Snapshot', 'Drivers') {
+foreach ($modul in 'Core.Paths', 'Core.Logging', 'Core.Json', 'Core.I18n', 'Core.Runspace', 'Core.Backup', 'Core.System',
+    'Core.Version', 'Core.Palette', 'Report', 'AiRemoval', 'Toolbox', 'Autostart', 'HealthCheck', 'Snapshot', 'Drivers') {
     . (Join-Path $root "src\modules\$modul.ps1")
 }
 [void](Import-WzLanguage)
@@ -76,6 +76,21 @@ $recUnspec = @(Get-WzSystemRecommendations -Info $dummyInfo -Security $secUnspec
 $recHdd    = @(Get-WzSystemRecommendations -Info $dummyInfo -Security $secHdd -Actions @())
 Write-Check 'Unspecified-Datenträger löst keinen SSD-Alarm aus' ($recUnspec.Count -eq 0) "Hinweise: $($recUnspec.Count)"
 Write-Check 'HDD ohne SSD löst SSD-Empfehlung aus' ($recHdd.Count -eq 1) "Hinweise: $($recHdd.Count)"
+
+$infoBatOk   = [pscustomobject]@{ PendingReboot = $null; Volumes = @(); IsLaptop = $true; RamTotalBytes = 16GB; RamSlots = 2; RamSlotsUsed = 2; Battery = [pscustomobject]@{ Present = $true; WearPercent = 15 } }
+$infoBatWarn = [pscustomobject]@{ PendingReboot = $null; Volumes = @(); IsLaptop = $true; RamTotalBytes = 16GB; RamSlots = 2; RamSlotsUsed = 2; Battery = [pscustomobject]@{ Present = $true; WearPercent = 48 } }
+$recBatOk    = @(Get-WzSystemRecommendations -Info $infoBatOk -Security $secUnspec -Actions @())
+$recBatWarn  = @(Get-WzSystemRecommendations -Info $infoBatWarn -Security $secUnspec -Actions @())
+Write-Check 'gesunder Akku (15 % Verschleiß) ohne Warnung' ($recBatOk.Count -eq 0) "Hinweise: $($recBatOk.Count)"
+Write-Check 'verschlissener Akku (48 %) löst Hinweis aus' ($recBatWarn.Count -eq 1) "Hinweise: $($recBatWarn.Count)"
+
+$batHtmlDe = '<tr><td><span class="label">KONSTRUKTIONSKAPAZITÄT</span></td><td>80.256 mWh</td></tr><tr><td><span class="label">VOLLLADUNGSKAPAZITÄT</span></td><td>52.121 mWh</td></tr><tr><td><span class="label">ZYKLUSANZAHL</span></td><td>214</td></tr>'
+$batHtmlEn = '<tr><td><span class="label">DESIGN CAPACITY</span></td><td>60,000 mWh</td></tr><tr><td><span class="label">FULL CHARGE CAPACITY</span></td><td>54,300 mWh</td></tr><tr><td><span class="label">CYCLE COUNT</span></td><td>87</td></tr>'
+Write-Check 'Akkubericht DE: Auslegung gelesen' ((Read-WzBatteryReportValue -Html $batHtmlDe -Labels @('DESIGN CAPACITY', 'KONSTRUKTIONSKAPAZITÄT')) -eq 80256)
+Write-Check 'Akkubericht DE: Vollladung gelesen' ((Read-WzBatteryReportValue -Html $batHtmlDe -Labels @('FULL CHARGE CAPACITY', 'VOLLLADUNGSKAPAZITÄT')) -eq 52121)
+Write-Check 'Akkubericht DE: Zyklen gelesen' ((Read-WzBatteryReportValue -Html $batHtmlDe -Labels @('CYCLE COUNT', 'ZYKLUSANZAHL')) -eq 214)
+Write-Check 'Akkubericht EN: Auslegung gelesen' ((Read-WzBatteryReportValue -Html $batHtmlEn -Labels @('DESIGN CAPACITY', 'KONSTRUKTIONSKAPAZITÄT')) -eq 60000)
+Write-Check 'Akkubericht EN: Zyklen gelesen' ((Read-WzBatteryReportValue -Html $batHtmlEn -Labels @('CYCLE COUNT', 'ZYKLUSANZAHL')) -eq 87)
 
 # --- AiRemoval und Toolbox: Paketsuche ----------------------------------------
 Write-Host ''

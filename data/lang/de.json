@@ -56,8 +56,8 @@
     "keysApps": "winget installieren aktualisieren Browser Werkzeuge",
     "keysAutostart": "Autostart, mitstartende Programme, Anmeldung, langsamer Start",
     "keysCleanup": "Speicherplatz, Zwischenspeicher, Papierkorb, Windows.old, Browser-Cache, aufräumen",
-    "keysDashboard": "Übersicht, Hardware, Seriennummer, Aktivierung, BitLocker, Netzwerk",
-    "keysDiagnostics": "Ereignisse Abstürze Bluescreen Startdauer SMART sfc dism chkdsk Belastungstest",
+    "keysDashboard": "Übersicht, Hardware, Seriennummer, Aktivierung, BitLocker, Akku, Netzwerk",
+    "keysDiagnostics": "Fehler, Abstürze, Bluescreen, Ereignisse, Startdauer, sfc, DISM, chkdsk, SMART, Belastungstest, Akkubericht",
     "keysDrivers": "Treiber, Geräte-Manager, Fehlercode, Treibersicherung, Hersteller, Update-Katalog",
     "keysOffice": "Microsoft 365, Office, LibreOffice, Bereitstellungswerkzeug, Lizenz",
     "keysOptimizer": "Tweaks, Telemetrie, Datenschutz, Geschwindigkeit, Energieplan, Sicherheit härten, Makros, SmartScreen",
@@ -515,7 +515,17 @@
     "userTaskTimeout": "Der Schritt im Konto des Anwenders kam nach {sekunden} s nicht zurück.",
     "workgroup": "Arbeitsgruppe {name}",
     "xamlLoadFailed": "XAML '{datei}' konnte nicht geladen werden: {grund}",
-    "xamlNotFound": "XAML-Datei nicht gefunden: {pfad}"
+    "xamlNotFound": "XAML-Datei nicht gefunden: {pfad}",
+    "batteryNone": "kein Akku vorhanden",
+    "batteryDischarging": "Akkubetrieb",
+    "batteryAc": "Netzbetrieb",
+    "batteryFull": "voll geladen",
+    "batteryCharging": "lädt",
+    "wearOk": "{prozent} % Verschleiß — der Akku ist in Ordnung",
+    "wearWeak": "{prozent} % Verschleiß — merklich schwächer, aber brauchbar",
+    "wearReplace": "{prozent} % Verschleiß — ein Austausch lohnt sich",
+    "wearUnknown": "Akku vorhanden, aber ohne Kapazitätsangaben",
+    "logBatteryReport": "Akkubericht nicht auswertbar: {grund}"
   },
   "auto": {
     "actionDisabled": "deaktiviert",
@@ -713,7 +723,12 @@
     "usedPercent": "{prozent} % belegt",
     "windowsEyebrow": "// WINDOWS",
     "wingetAvailable": "verfügbar",
-    "wingetMissing": "fehlt — kann nachinstalliert werden"
+    "wingetMissing": "fehlt — kann nachinstalliert werden",
+    "lblBattery": "Akku",
+    "batteryLost": "{prozent} % der Kapazität verloren",
+    "batteryLostDetail": "{prozent} % Verschleiß · {aktuell} / {soll} Wh",
+    "lblBatteryCharge": "Ladestand",
+    "batteryCycles": "{anzahl} Zyklen"
   },
   "diag": {
     "analysing": "wird ausgewertet...",
@@ -829,7 +844,13 @@
     "unitSeconds": "Sekunden",
     "unitYears": "Jahre",
     "unknownEventTitle": "{anbieter} — Kennung {id}",
-    "wearCaption": "{prozent} % der Schreibzyklen verbraucht"
+    "wearCaption": "{prozent} % der Schreibzyklen verbraucht",
+    "btnBattery": "Akkubericht",
+    "taskBattery": "Akkubericht",
+    "noBatteryTitle": "Kein Akku",
+    "noBatteryMessage": "Dieser PC hat keinen Akku — ein Bericht ist daher nicht möglich.",
+    "logBatteryReport": "Akkubericht erstellt: {datei}",
+    "logNoBattery": "Kein Akku vorhanden oder Bericht nicht erstellbar."
   },
   "drv": {
     "actionCatalog": "Treiber für {geraet} aus dem Update-Katalog eingespielt",
@@ -1636,7 +1657,9 @@
     "valRam": "{groesse} ({prozent} % belegt)",
     "valRebootPending": "steht aus ({grund})",
     "valWindows": "{name} {version} (Build {build})",
-    "valWlanSaved": "{anzahl} gespeichert"
+    "valWlanSaved": "{anzahl} gespeichert",
+    "rowBattery": "Akku",
+    "recBattery": "Der Akku hat {prozent} % seiner Kapazität verloren. Ein Austausch bringt die Laufzeit zurück."
   },
   "rest": {
     "actionDrives": "{anzahl} Netzlaufwerk(e) wieder verbunden",
