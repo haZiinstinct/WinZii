@@ -5,7 +5,7 @@
 # WinZii
 
 **Portable Windows toolkit for everyday technician work.**
-Run it from a USB stick: clean up, optimize, set up — no installation, no account, no telemetry.
+Run it from a USB stick: clean up, optimize, repair — no installation, no account, no telemetry.
 
 [Deutsch](README.md) · **English**
 
@@ -75,7 +75,7 @@ A tool that reaches deep into the system must know the way back:
 
 Everything lands under `backups\<hostname>\<timestamp>\`.
 
-What does **not** happen: no telemetry, no outbound connections except downloads you explicitly trigger (winget, Office, LibreOffice), no deletion of personal files. The Downloads folder is only measured, never emptied.
+What does **not** happen: no telemetry, no outbound connections except operations you explicitly trigger (winget, Office, LibreOffice, Microsoft Update Catalog driver lookup, Windows Update, vendor tools) and the optional GitHub version check, which only runs after one-time consent — full list in [SECURITY.md](SECURITY.md). No deletion of personal files. The Downloads folder is only measured, never emptied.
 
 Two exports intentionally write secrets in plain text to the stick, each behind its own confirmation: the **Wi-Fi export with keys** and the **BitLocker recovery keys**. Do not hand the stick to strangers afterwards. Details in [SECURITY.md](SECURITY.md) (German).
 

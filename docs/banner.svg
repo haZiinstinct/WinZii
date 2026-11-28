@@ -35,6 +35,6 @@
     <text x="600" y="232" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-weight="700" font-size="84" letter-spacing="-2" fill="#00d4ff">Win<tspan fill="#f8fafc">Z</tspan>ii</text>
   </g>
   <rect x="470" y="252" width="260" height="4" rx="2" fill="url(#cyan)" filter="url(#glow)"/>
-  <text x="600" y="286" text-anchor="middle" font-family="'Inter','Segoe UI',system-ui,sans-serif" font-size="21" fill="#e2e8f0">Portables Windows-Werkzeug fuer Technikerinnen und Techniker</text>
+  <text x="600" y="286" text-anchor="middle" font-family="'Inter','Segoe UI',system-ui,sans-serif" font-size="21" fill="#e2e8f0">Portables Windows-Werkzeug für Technikerinnen und Techniker</text>
   <text x="600" y="310" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="14" fill="#00d4ff" fill-opacity="0.85" letter-spacing="0.5">// PowerShell 5.1 · WPF · keine Installation · offline-first</text>
 </svg>

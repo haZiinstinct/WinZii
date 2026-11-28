@@ -5,7 +5,7 @@
 # WinZii
 
 **Portables Windows-Werkzeug für die tägliche Technikerarbeit.**
-Vom USB-Stick starten, aufräumen, optimieren, einrichten — ohne Installation, ohne Konto, ohne Telemetrie.
+Vom USB-Stick starten, aufräumen, optimieren, reparieren — ohne Installation, ohne Konto, ohne Telemetrie.
 
 **Deutsch** · [English](README.en.md)
 
