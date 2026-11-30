@@ -125,12 +125,16 @@
             <WrapPanel>
                 <Button Name="DashBtnDiagnose" Style="{DynamicResource WzBtnPrimary}" Margin="0,0,10,8"
                         Content="{DynamicResource L.dash.btnDiagnostics}" />
-                <Button Name="DashBtnCleanup" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
-                        Content="{DynamicResource L.dash.btnCleanup}" />
+                <Button Name="DashBtnToolbox" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
+                        Content="{DynamicResource L.dash.btnToolbox}" />
                 <Button Name="DashBtnOptimize" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
                         Content="{DynamicResource L.dash.btnOptimizer}" />
                 <Button Name="DashBtnAi" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
                         Content="{DynamicResource L.dash.btnAiRemoval}" />
+                <Button Name="DashBtnCleanup" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
+                        Content="{DynamicResource L.dash.btnCleanup}" />
+                <Button Name="DashBtnApps" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
+                        Content="{DynamicResource L.dash.btnApps}" />
                 <Button Name="DashBtnRefresh" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
                         Content="{DynamicResource L.dash.btnRefresh}" />
             </WrapPanel>

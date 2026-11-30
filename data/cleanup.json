@@ -1,10 +1,26 @@
 {
   "schemaVersion": 1,
   "groups": [
-    { "id": "system", "name": "Windows", "description": "Zwischenspeicher und Reste des Betriebssystems." },
-    { "id": "user", "name": "Benutzer", "description": "Temporäre Dateien und Papierkorb des angemeldeten Kontos." },
-    { "id": "browser", "name": "Browser", "description": "Zwischenspeicher der Browser. Anmeldungen und Lesezeichen bleiben erhalten." },
-    { "id": "deep", "name": "Tiefenreinigung", "description": "Große Brocken. Vorher lesen, was dabei verloren geht." }
+    {
+      "id": "system",
+      "name": "Windows",
+      "description": "Zwischenspeicher und Reste des Betriebssystems."
+    },
+    {
+      "id": "user",
+      "name": "Benutzer",
+      "description": "Temporäre Dateien und Papierkorb des angemeldeten Kontos."
+    },
+    {
+      "id": "browser",
+      "name": "Browser",
+      "description": "Zwischenspeicher der Browser. Anmeldungen und Lesezeichen bleiben erhalten."
+    },
+    {
+      "id": "deep",
+      "name": "Tiefenreinigung",
+      "description": "Große Brocken. Vorher lesen, was dabei verloren geht."
+    }
   ],
   "categories": [
     {
@@ -15,7 +31,9 @@
       "method": "files",
       "risk": "low",
       "defaultChecked": true,
-      "paths": ["%TEMP%\\*"]
+      "paths": [
+        "%TEMP%\\*"
+      ]
     },
     {
       "id": "temp-system",
@@ -25,7 +43,9 @@
       "method": "files",
       "risk": "low",
       "defaultChecked": true,
-      "paths": ["%SystemRoot%\\Temp\\*"]
+      "paths": [
+        "%SystemRoot%\\Temp\\*"
+      ]
     },
     {
       "id": "recycle-bin",
@@ -44,8 +64,13 @@
       "method": "files",
       "risk": "low",
       "defaultChecked": true,
-      "requiresServiceStop": ["wuauserv", "bits"],
-      "paths": ["%SystemRoot%\\SoftwareDistribution\\Download\\*"]
+      "requiresServiceStop": [
+        "wuauserv",
+        "bits"
+      ],
+      "paths": [
+        "%SystemRoot%\\SoftwareDistribution\\Download\\*"
+      ]
     },
     {
       "id": "delivery-optimization",
@@ -85,6 +110,22 @@
       ]
     },
     {
+      "id": "gpu-shader-cache",
+      "group": "user",
+      "name": "DirectX- und Grafik-Shader-Cache",
+      "description": "Zwischengespeicherte Shader von DirectX, NVIDIA und AMD. Oft mehrere Gigabyte groß und hilfreich nach Grafiktreiber-Updates — Spiele bauen ihre Shader beim nächsten Start kurz neu auf.",
+      "method": "files",
+      "risk": "low",
+      "defaultChecked": false,
+      "paths": [
+        "%LOCALAPPDATA%\\D3DSCache\\*",
+        "%LOCALAPPDATA%\\NVIDIA\\DXCache\\*",
+        "%LOCALAPPDATA%\\NVIDIA\\GLCache\\*",
+        "%LOCALAPPDATA%\\AMD\\DxCache\\*",
+        "%LOCALAPPDATA%\\AMD\\GLCache\\*"
+      ]
+    },
+    {
       "id": "windows-logs",
       "group": "system",
       "name": "Windows-Protokolle",
@@ -106,7 +147,9 @@
       "method": "files",
       "risk": "medium",
       "defaultChecked": false,
-      "paths": ["%SystemRoot%\\Prefetch\\*.pf"]
+      "paths": [
+        "%SystemRoot%\\Prefetch\\*.pf"
+      ]
     },
     {
       "id": "crash-dumps",
@@ -130,7 +173,9 @@
       "method": "files",
       "risk": "low",
       "defaultChecked": true,
-      "blockingProcesses": ["msedge"],
+      "blockingProcesses": [
+        "msedge"
+      ],
       "paths": [
         "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Cache\\*",
         "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Code Cache\\*",
@@ -145,7 +190,9 @@
       "method": "files",
       "risk": "low",
       "defaultChecked": true,
-      "blockingProcesses": ["chrome"],
+      "blockingProcesses": [
+        "chrome"
+      ],
       "paths": [
         "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Cache\\*",
         "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Code Cache\\*",
@@ -160,7 +207,9 @@
       "method": "files",
       "risk": "low",
       "defaultChecked": true,
-      "blockingProcesses": ["firefox"],
+      "blockingProcesses": [
+        "firefox"
+      ],
       "paths": [
         "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2\\*",
         "%APPDATA%\\Mozilla\\Firefox\\Profiles\\*\\startupCache\\*"
@@ -174,11 +223,62 @@
       "method": "files",
       "risk": "low",
       "defaultChecked": true,
-      "blockingProcesses": ["brave"],
+      "blockingProcesses": [
+        "brave"
+      ],
       "paths": [
         "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Cache\\*",
         "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Code Cache\\*",
         "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\GPUCache\\*"
+      ]
+    },
+    {
+      "id": "vivaldi-cache",
+      "group": "browser",
+      "name": "Vivaldi",
+      "description": "Zwischenspeicher von Vivaldi. Anmeldungen, Lesezeichen und Passwörter bleiben erhalten.",
+      "method": "files",
+      "risk": "low",
+      "defaultChecked": true,
+      "blockingProcesses": [
+        "vivaldi"
+      ],
+      "paths": [
+        "%LOCALAPPDATA%\\Vivaldi\\User Data\\*\\Cache\\*",
+        "%LOCALAPPDATA%\\Vivaldi\\User Data\\*\\Code Cache\\*",
+        "%LOCALAPPDATA%\\Vivaldi\\User Data\\*\\GPUCache\\*"
+      ]
+    },
+    {
+      "id": "opera-cache",
+      "group": "browser",
+      "name": "Opera / Opera GX",
+      "description": "Zwischenspeicher von Opera und Opera GX. Anmeldungen, Lesezeichen und Passwörter bleiben erhalten.",
+      "method": "files",
+      "risk": "low",
+      "defaultChecked": true,
+      "blockingProcesses": [
+        "opera"
+      ],
+      "paths": [
+        "%LOCALAPPDATA%\\Opera Software\\Opera Stable\\Cache\\*",
+        "%LOCALAPPDATA%\\Opera Software\\Opera GX Stable\\Cache\\*"
+      ]
+    },
+    {
+      "id": "librewolf-cache",
+      "group": "browser",
+      "name": "LibreWolf",
+      "description": "Zwischenspeicher von LibreWolf. Lesezeichen und Einstellungen bleiben erhalten.",
+      "method": "files",
+      "risk": "low",
+      "defaultChecked": true,
+      "blockingProcesses": [
+        "librewolf"
+      ],
+      "paths": [
+        "%LOCALAPPDATA%\\LibreWolf\\Profiles\\*\\cache2\\*",
+        "%APPDATA%\\LibreWolf\\Profiles\\*\\startupCache\\*"
       ]
     },
     {
@@ -198,7 +298,9 @@
       "method": "windowsOld",
       "risk": "high",
       "defaultChecked": false,
-      "paths": ["%SystemDrive%\\Windows.old"]
+      "paths": [
+        "%SystemDrive%\\Windows.old"
+      ]
     },
     {
       "id": "downloads-old",
@@ -208,7 +310,9 @@
       "method": "reportOnly",
       "risk": "high",
       "defaultChecked": false,
-      "paths": ["%USERPROFILE%\\Downloads\\*"]
+      "paths": [
+        "%USERPROFILE%\\Downloads\\*"
+      ]
     }
   ]
 }

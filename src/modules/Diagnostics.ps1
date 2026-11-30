@@ -557,3 +557,25 @@ function New-WzBatteryReport {
     Write-WzLog (Get-WzText 'diag.logNoBattery') -Level Info
     return $null
 }
+
+function New-WzEnergyReport {
+    <#
+    .SYNOPSIS
+        Energie-Effizienzbericht von Windows (powercfg /energy, 60 Sekunden).
+        Findet Treiber und Prozesse, die Standby verhindern oder Strom ziehen.
+    #>
+    [CmdletBinding()]
+    param([int]$DurationSeconds = 60)
+
+    $outFile = Join-Path (Get-WzReportDir) "energie-$(Get-Date -Format 'yyyy-MM-dd_HHmm').html"
+    Write-WzLog (Get-WzText 'diag.logEnergyRunning' @{ sekunden = $DurationSeconds }) -Level Action
+    $result = Invoke-WzProcess -FilePath 'powercfg.exe' `
+        -Arguments "/energy /duration $DurationSeconds /output `"$outFile`"" -TimeoutSeconds ($DurationSeconds + 60)
+
+    if (Test-Path -LiteralPath $outFile) {
+        Write-WzLog (Get-WzText 'diag.logEnergyReport' @{ datei = $outFile }) -Level Ok
+        return $outFile
+    }
+    Write-WzLog (Get-WzText 'diag.logEnergyFailed' @{ code = $result.ExitCode }) -Level Warn
+    return $null
+}

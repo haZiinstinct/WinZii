@@ -39,19 +39,21 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Netzwerk -->
+        <!-- Netzwerk & DNS -->
         <Border Grid.Row="0" Grid.Column="0" Style="{DynamicResource WzCardStatic}" Margin="0,0,0,14">
             <StackPanel>
                 <TextBlock Text="{DynamicResource L.tool.netEyebrow}" Style="{DynamicResource WzEyebrow}" />
                 <TextBlock Text="{DynamicResource L.tool.netTitle}" Style="{DynamicResource WzCardTitle}" />
                 <TextBlock Style="{DynamicResource WzHint}" Margin="0,0,0,12"
                            Text="{DynamicResource L.tool.netHint}" />
-                <Button Name="ToolBtnRenew" Style="{DynamicResource WzBtnPrimary}" Margin="0,0,0,8"
-                        HorizontalAlignment="Left" Content="{DynamicResource L.tool.btnIpRenew}" />
-                <Button Name="ToolBtnNetReset" Style="{DynamicResource WzBtnDanger}"
-                        HorizontalAlignment="Left" Content="{DynamicResource L.tool.btnNetReset}" />
+                <WrapPanel>
+                    <Button Name="ToolBtnRenew" Style="{DynamicResource WzBtnPrimary}" Margin="0,0,8,8"
+                            Content="{DynamicResource L.tool.btnIpRenew}" />
+                    <Button Name="ToolBtnNetReset" Style="{DynamicResource WzBtnDanger}" Margin="0,0,8,8"
+                            Content="{DynamicResource L.tool.btnNetReset}" />
+                </WrapPanel>
 
-                <TextBlock Text="{DynamicResource L.tool.dnsTitle}" Style="{DynamicResource WzLabel}" Margin="0,18,0,6" />
+                <TextBlock Text="{DynamicResource L.tool.dnsTitle}" Style="{DynamicResource WzLabel}" Margin="0,12,0,6" />
                 <WrapPanel>
                     <Button Name="ToolBtnDnsCloudflare" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,8,8" Content="Cloudflare" />
                     <Button Name="ToolBtnDnsQuad9" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,8,8" Content="Quad9" />
@@ -61,23 +63,23 @@
             </StackPanel>
         </Border>
 
-        <!-- Windows Update -->
+        <!-- Systemdateien, Datenträger & Virenschutz -->
         <Border Grid.Row="0" Grid.Column="2" Style="{DynamicResource WzCardStatic}" Margin="0,0,0,14">
             <StackPanel>
-                <TextBlock Text="{DynamicResource L.tool.updateEyebrow}" Style="{DynamicResource WzEyebrow}" />
-                <TextBlock Text="{DynamicResource L.tool.updateTitle}" Style="{DynamicResource WzCardTitle}" />
+                <TextBlock Text="{DynamicResource L.tool.sysRepairEyebrow}" Style="{DynamicResource WzEyebrow}" />
+                <TextBlock Text="{DynamicResource L.tool.sysRepairTitle}" Style="{DynamicResource WzCardTitle}" />
                 <TextBlock Style="{DynamicResource WzHint}" Margin="0,0,0,12"
-                           Text="{DynamicResource L.tool.updateHint}" />
-                <Button Name="ToolBtnWuReset" Style="{DynamicResource WzBtnPrimary}" HorizontalAlignment="Left"
-                        Content="{DynamicResource L.tool.btnUpdateReset}" />
+                           Text="{DynamicResource L.tool.sysRepairHint}" />
+                <WrapPanel>
+                    <Button Name="ToolBtnSfc" Style="{DynamicResource WzBtnPrimary}" Margin="0,0,8,8"
+                            Content="{DynamicResource L.diag.btnSfc}" />
+                    <Button Name="ToolBtnDism" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,8,8"
+                            Content="{DynamicResource L.diag.btnDism}" />
+                    <Button Name="ToolBtnChkdsk" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,8,8"
+                            Content="{DynamicResource L.diag.btnChkdsk}" />
+                </WrapPanel>
 
-                <TextBlock Text="{DynamicResource L.tool.printerTitle}" Style="{DynamicResource WzLabel}" Margin="0,18,0,6" />
-                <TextBlock Style="{DynamicResource WzHint}" Margin="0,0,0,10"
-                           Text="{DynamicResource L.tool.printerHint}" />
-                <Button Name="ToolBtnSpooler" Style="{DynamicResource WzBtnSecondary}" HorizontalAlignment="Left"
-                        Content="{DynamicResource L.tool.btnSpooler}" />
-
-                <TextBlock Text="{DynamicResource L.tool.defenderTitle}" Style="{DynamicResource WzLabel}" Margin="0,18,0,6" />
+                <TextBlock Text="{DynamicResource L.tool.defenderTitle}" Style="{DynamicResource WzLabel}" Margin="0,12,0,6" />
                 <TextBlock Style="{DynamicResource WzHint}" Margin="0,0,0,10"
                            Text="{DynamicResource L.tool.defenderHint}" />
                 <Button Name="ToolBtnScan" Style="{DynamicResource WzBtnSecondary}" HorizontalAlignment="Left"
@@ -85,8 +87,34 @@
             </StackPanel>
         </Border>
 
-        <!-- Sicherung & System-Automatik -->
+        <!-- Windows-Dienste & Caches -->
         <Border Grid.Row="1" Grid.Column="0" Style="{DynamicResource WzCardStatic}" Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource L.tool.updateEyebrow}" Style="{DynamicResource WzEyebrow}" />
+                <TextBlock Text="{DynamicResource L.tool.updateTitle}" Style="{DynamicResource WzCardTitle}" />
+                <TextBlock Style="{DynamicResource WzHint}" Margin="0,0,0,12"
+                           Text="{DynamicResource L.tool.updateHint}" />
+                <WrapPanel>
+                    <Button Name="ToolBtnWuReset" Style="{DynamicResource WzBtnPrimary}" Margin="0,0,8,8"
+                            Content="{DynamicResource L.tool.btnUpdateReset}" />
+                    <Button Name="ToolBtnSpooler" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,8,8"
+                            Content="{DynamicResource L.tool.btnSpooler}" />
+                </WrapPanel>
+
+                <TextBlock Text="{DynamicResource L.tool.cacheTitle}" Style="{DynamicResource WzLabel}" Margin="0,12,0,6" />
+                <TextBlock Style="{DynamicResource WzHint}" Margin="0,0,0,10"
+                           Text="{DynamicResource L.tool.cacheHint}" />
+                <WrapPanel>
+                    <Button Name="ToolBtnStoreReset" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,8,8"
+                            Content="{DynamicResource L.tool.btnStoreReset}" />
+                    <Button Name="ToolBtnIconCache" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,8,8"
+                            Content="{DynamicResource L.tool.btnIconCache}" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Sicherung, System-Automatik & Neustart -->
+        <Border Grid.Row="1" Grid.Column="2" Style="{DynamicResource WzCardStatic}" Margin="0,0,0,14">
             <StackPanel>
                 <TextBlock Text="{DynamicResource L.tool.restoreEyebrow}" Style="{DynamicResource WzEyebrow}" />
                 <TextBlock Text="{DynamicResource L.tool.restoreTitle}" Style="{DynamicResource WzCardTitle}" />
@@ -103,21 +131,8 @@
                             Content="{DynamicResource L.tool.btnTimeSync}" />
                     <Button Name="ToolBtnFirmwareActivate" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,8,8"
                             Content="{DynamicResource L.tool.btnFirmwareActivate}" />
-                </WrapPanel>
-            </StackPanel>
-        </Border>
-
-        <!-- Vorinstallierte Apps -->
-        <Border Grid.Row="1" Grid.Column="2" Style="{DynamicResource WzCardStatic}" Margin="0,0,0,14">
-            <StackPanel>
-                <TextBlock Text="{DynamicResource L.tool.bloatEyebrow}" Style="{DynamicResource WzEyebrow}" />
-                <TextBlock Name="ToolBloatTitle" Text="{DynamicResource L.tool.bloatTitle}" Style="{DynamicResource WzCardTitle}" />
-                <TextBlock Style="{DynamicResource WzHint}" Margin="0,0,0,12"
-                           Text="{DynamicResource L.tool.bloatHint}" />
-                <StackPanel Name="ToolBloatList" />
-                <WrapPanel Margin="0,10,0,0">
-                    <Button Name="ToolBtnBloatScan" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,8,0" Content="{DynamicResource L.tool.btnBloatScan}" />
-                    <Button Name="ToolBtnBloatRemove" Style="{DynamicResource WzBtnDanger}" Content="{DynamicResource L.tool.btnBloatRemove}" IsEnabled="False" />
+                    <Button Name="ToolBtnUefiReboot" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,8,8"
+                            Content="{DynamicResource L.tool.btnUefiReboot}" />
                 </WrapPanel>
             </StackPanel>
         </Border>

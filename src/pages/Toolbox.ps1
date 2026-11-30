@@ -1,5 +1,5 @@
-﻿# Seite "Reparatur" — Netzwerk, Windows Update, Drucker, Sicherung,
-# vorinstallierte Apps.
+﻿# Seite "Reparatur" — Netzwerk, Systemdateien, Windows Update, Drucker,
+# Caches, Sicherung und System-Automatik.
 
 function Initialize-WzToolboxPage {
     $syncHash.ToolBtnNetDiag.Add_Click({ Start-WzNetworkDiagnosis })
@@ -11,16 +11,20 @@ function Initialize-WzToolboxPage {
             'time'  { Start-WzTimeSync }
         }
     })
+    $syncHash.ToolBtnSfc.Add_Click({ Start-WzRepairTool -Kind 'sfc' })
+    $syncHash.ToolBtnDism.Add_Click({ Start-WzRepairTool -Kind 'dism' })
+    $syncHash.ToolBtnChkdsk.Add_Click({ Start-WzRepairTool -Kind 'chkdsk' })
     $syncHash.ToolBtnScan.Add_Click({ Start-WzDefenderQuickScan })
     $syncHash.ToolBtnRenew.Add_Click({ Start-WzNetworkRenew })
     $syncHash.ToolBtnNetReset.Add_Click({ Start-WzNetworkReset })
     $syncHash.ToolBtnWuReset.Add_Click({ Start-WzUpdateReset })
     $syncHash.ToolBtnSpooler.Add_Click({ Start-WzSpoolerRepair })
+    $syncHash.ToolBtnStoreReset.Add_Click({ Start-WzStoreReset })
+    $syncHash.ToolBtnIconCache.Add_Click({ Start-WzIconCacheRepair })
     $syncHash.ToolBtnRestorePoint.Add_Click({ Start-WzRestorePoint })
     $syncHash.ToolBtnTimeSync.Add_Click({ Start-WzTimeSync })
     $syncHash.ToolBtnFirmwareActivate.Add_Click({ Start-WzFirmwareActivate })
-    $syncHash.ToolBtnBloatScan.Add_Click({ Start-WzBloatwareScan })
-    $syncHash.ToolBtnBloatRemove.Add_Click({ Start-WzBloatwareRemove })
+    $syncHash.ToolBtnUefiReboot.Add_Click({ Start-WzUefiReboot })
 
     foreach ($pair in @(
         @('ToolBtnDnsCloudflare', 'Cloudflare'),
@@ -35,12 +39,6 @@ function Initialize-WzToolboxPage {
 
     [void]$syncHash.ToolNotices.Items.Add((New-WzNotice -Kind 'info' `
         -Text (Get-WzText 'tool.noticeAsksFirst')))
-}
-
-function Update-WzToolboxPage {
-    if ($syncHash.ToolLoaded) { return }
-    $syncHash.ToolLoaded = $true
-    Start-WzBloatwareScan
 }
 
 # --- Netzwerk prüfen -------------------------------------------------------
@@ -192,9 +190,47 @@ function Start-WzDnsChange {
                 -Detail @($result.Adapters)
         }
         $message = Get-WzText 'tool.dnsChanged' @{ anzahl = $result.Changed }
+        if ($result.PSObject.Properties['DohEnabled'] -and $result.DohEnabled) { $message += Get-WzText 'tool.dnsDohHint' }
         if ($result.BackupFile) { $message += Get-WzText 'tool.dnsBackupHint' }
         Show-WzInfo -Title (Get-WzText 'tool.dnsDoneTitle') -Message $message `
             -Items @(@($result.Adapters) + @($result.BackupFile | Where-Object { $_ }))
+    }.GetNewClosure()
+}
+
+# --- Systemdateien & Datenträger ------------------------------------------
+
+function Start-WzRepairTool {
+    param([ValidateSet('sfc', 'dism', 'chkdsk')][string]$Kind)
+
+    $config = switch ($Kind) {
+        'sfc' {
+            @{ Title = (Get-WzText 'diag.sfcTitle')
+               Message = (Get-WzText 'diag.sfcMessage')
+               Block = { Invoke-WzSfc } }
+        }
+        'dism' {
+            @{ Title = (Get-WzText 'diag.dismTitle')
+               Message = (Get-WzText 'diag.dismMessage')
+               Block = { Invoke-WzDismRepair -Action RestoreHealth } }
+        }
+        'chkdsk' {
+            @{ Title = (Get-WzText 'diag.chkdskTitle')
+               Message = (Get-WzText 'diag.chkdskMessage')
+               Block = { Invoke-WzChkdsk } }
+        }
+    }
+
+    $answer = Show-WzConfirm -Title $config.Title -Message $config.Message -ConfirmText (Get-WzText 'diag.btnStart')
+    if (-not $answer.Confirmed) { return }
+
+    Invoke-WzTask -Name $config.Title -ScriptBlock $config.Block -OnComplete {
+        param($result)
+        if (-not $result) { return }
+        if ($result.Success -and -not $syncHash.DryRun) {
+            $needsReboot = [bool]($result.PSObject.Properties['RebootRequired'] -and $result.RebootRequired)
+            Add-WzAction -Area 'Reparatur' -Summary "$($config.Title): $($result.Summary)" -RebootRequired:$needsReboot
+        }
+        Show-WzInfo -Title $config.Title -Message $result.Summary
     }.GetNewClosure()
 }
 
@@ -294,88 +330,55 @@ function Start-WzRestorePoint {
     }
 }
 
-# --- Vorinstallierte Apps --------------------------------------------------
-
-function Start-WzBloatwareScan {
-    $syncHash.ToolBloatTitle.Text = Get-WzText 'tool.checking'
-    $syncHash.ToolBloatList.Children.Clear()
-
-    Invoke-WzTask -Name (Get-WzText 'tool.taskBloatScan') -Silent -ScriptBlock {
-        Get-WzBloatwareList -Level 'extended'
-    } -OnComplete {
-        param($packages)
-        # $null heißt: Die Paketliste war nicht lesbar. Das darf nicht als
-        # »nichts gefunden« erscheinen.
-        if ($null -eq $packages) {
-            $syncHash.ToolBloatPackages = @()
-            $syncHash.ToolBloatTitle.Text = Get-WzText 'tool.bloatUnreadable'
-            $syncHash.ToolBloatList.Children.Clear()
-            return
-        }
-        $packages = @($packages)
-        $syncHash.ToolBloatPackages = $packages
-
-        $syncHash.ToolBloatTitle.Text = if ($packages.Count -eq 0) {
-            Get-WzText 'tool.bloatNone'
-        } else {
-            Get-WzText 'tool.bloatCount' @{ anzahl = $packages.Count }
-        }
-
-        $container = $syncHash.ToolBloatList
-        $container.Children.Clear()
-        $syncHash.ToolBloatBoxes = @()
-
-        foreach ($package in $packages) {
-            $item = [pscustomobject]@{
-                name        = $package.DisplayName
-                description = $package.Description
-            }
-            $row = New-WzCheckRow -Item $item -IsChecked $false
-            $row.CheckBox.Tag = $package
-            $row.CheckBox.Add_Click({ Update-WzBloatwareSelection })
-            [void]$container.Children.Add($row.Row)
-            $syncHash.ToolBloatBoxes += $row.CheckBox
-        }
-
-        Update-WzBloatwareSelection
-        if ($packages.Count -gt 0) {
-            Write-WzLog (Get-WzText 'tool.logBloatFound' @{ anzahl = $packages.Count }) -Level Info
-        }
-    }
-}
-
-function Update-WzBloatwareSelection {
-    $count = @($syncHash.ToolBloatBoxes | Where-Object { $_.IsChecked }).Count
-    $syncHash.ToolBtnBloatRemove.IsEnabled = ($count -gt 0)
-}
-
-function Start-WzBloatwareRemove {
-    $selected = @($syncHash.ToolBloatBoxes | Where-Object { $_.IsChecked } | ForEach-Object { $_.Tag })
-    if ($selected.Count -eq 0) { return }
-
-    $answer = Show-WzConfirm -Title (Get-WzText 'tool.bloatDialogTitle') `
-        -Message (Get-WzText 'tool.bloatMessage' @{ anzahl = $selected.Count }) `
-        -Items @($selected | ForEach-Object { $_.DisplayName }) `
-        -ConfirmText (Get-WzText 'tool.btnRemove2') -Danger
+function Start-WzStoreReset {
+    $answer = Show-WzConfirm -Title (Get-WzText 'tool.storeResetTitle') `
+        -Message (Get-WzText 'tool.storeResetMessage') `
+        -ConfirmText (Get-WzText 'tool.btnReset')
     if (-not $answer.Confirmed) { return }
 
-    Invoke-WzTask -Name (Get-WzText 'tool.taskBloatRemove') -ArgumentList (, $selected) -ScriptBlock {
-        param($packages)
-        Remove-WzBloatware -Packages $packages
+    Invoke-WzTask -Name (Get-WzText 'tool.storeResetTitle') -ScriptBlock {
+        Reset-WzStoreCache
     } -OnComplete {
         param($result)
         if (-not $result) { return }
-        if ($result.Removed -gt 0) {
-            $removedNames = if ($result.PSObject.Properties['RemovedNames']) { @($result.RemovedNames) } else { @() }
-            Add-WzAction -Area 'Vorinstallierte Apps' `
-                -Summary (Get-WzText 'tool.actionBloat' @{ anzahl = $result.Removed }) `
-                -Detail $removedNames
+        if ($result.Success -and -not $syncHash.DryRun) {
+            Add-WzAction -Area 'Reparatur' -Summary $result.Summary
         }
+        Show-WzInfo -Title (Get-WzText 'tool.storeResetTitle') -Message $result.Summary
+    }
+}
 
-        $message = Get-WzText 'tool.bloatDoneMessage' @{ entfernt = $result.Removed; fehlgeschlagen = $result.Failed }
-        if ($result.RecordFile) { $message += Get-WzText 'tool.bloatRecordHint' }
-        Show-WzInfo -Title (Get-WzText 'tool.doneTitle') -Message $message `
-            -Items @($result.RecordFile | Where-Object { $_ })
-        Start-WzBloatwareScan
-    }.GetNewClosure()
+function Start-WzIconCacheRepair {
+    $answer = Show-WzConfirm -Title (Get-WzText 'tool.iconCacheTitle') `
+        -Message (Get-WzText 'tool.iconCacheMessage') `
+        -ConfirmText (Get-WzText 'tool.btnIconCacheGo')
+    if (-not $answer.Confirmed) { return }
+
+    Invoke-WzTask -Name (Get-WzText 'tool.iconCacheTitle') -ScriptBlock {
+        Repair-WzIconCache
+    } -OnComplete {
+        param($result)
+        if (-not $result) { return }
+        if ($result.Success -and -not $syncHash.DryRun) {
+            Add-WzAction -Area 'Reparatur' -Summary $result.Summary
+        }
+        Show-WzInfo -Title (Get-WzText 'tool.iconCacheTitle') -Message $result.Summary
+    }
+}
+
+function Start-WzUefiReboot {
+    $answer = Show-WzConfirm -Title (Get-WzText 'tool.uefiRebootTitle') `
+        -Message (Get-WzText 'tool.uefiRebootMessage') `
+        -ConfirmText (Get-WzText 'tool.btnUefiRebootGo') -Danger
+    if (-not $answer.Confirmed) { return }
+
+    Invoke-WzTask -Name (Get-WzText 'tool.uefiRebootTitle') -ScriptBlock {
+        Invoke-WzReboot -ToFirmware
+    } -OnComplete {
+        param($result)
+        if (-not $result) { return }
+        if (-not $result.Success -or $syncHash.DryRun) {
+            Show-WzInfo -Title (Get-WzText 'tool.uefiRebootTitle') -Message $result.Summary
+        }
+    }
 }

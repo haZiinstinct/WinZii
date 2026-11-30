@@ -25,14 +25,10 @@
                         Content="{DynamicResource L.diag.btnAnalyse}" />
                 <Button Name="DiagBtnReport" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
                         Content="{DynamicResource L.diag.btnReport}" IsEnabled="False" />
-                <Button Name="DiagBtnSfc" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
-                        Content="{DynamicResource L.diag.btnSfc}" />
-                <Button Name="DiagBtnDism" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
-                        Content="{DynamicResource L.diag.btnDism}" />
-                <Button Name="DiagBtnChkdsk" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
-                        Content="{DynamicResource L.diag.btnChkdsk}" />
                 <Button Name="DiagBtnBattery" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
                         Content="{DynamicResource L.diag.btnBattery}" />
+                <Button Name="DiagBtnEnergy" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,10,8"
+                        Content="{DynamicResource L.diag.btnEnergy}" />
             </WrapPanel>
         </StackPanel>
     </Border>

@@ -6,16 +6,56 @@
     "dependenciesZipUrl": "https://github.com/microsoft/winget-cli/releases/latest/download/DesktopAppInstaller_Dependencies.zip"
   },
   "categories": [
-    { "id": "basis", "name": "Grundausstattung", "description": "Gehört auf jeden frisch aufgesetzten PC." },
-    { "id": "browser", "name": "Browser", "description": "Nur installieren, was der Kunde auch nutzt." },
-    { "id": "technik", "name": "Techniker-Werkzeuge", "description": "Diagnose, Speicheranalyse, Hardware-Auslesen." },
-    { "id": "sicherheit", "name": "Sicherheit", "description": "Zweitmeinung, Aufräumen nach einem Befall, Schutz danach. Nichts davon ist vorausgewählt — was auf den Kundenrechner gehört, entscheidet der Fall, nicht eine Liste." },
-    { "id": "fernwartung", "name": "Fernwartung und Netzwerk", "description": "Zugriff auf entfernte Rechner." },
-    { "id": "rettung", "name": "Datenrettung und Sicherung", "description": "Wenn Daten weg sind — oder bevor sie es werden." },
-    { "id": "belastung", "name": "Belastungstest", "description": "Bringt sporadische Abstürze zum Vorschein, indem es die Hardware unter Last setzt." },
-    { "id": "medien", "name": "Medien und Grafik", "description": "Wiedergabe, Aufnahme, Bildbearbeitung." },
-    { "id": "laufzeit", "name": "Laufzeitumgebungen", "description": "Unterbau, den andere Programme brauchen. Fehlt er, startet die Anwendung mit einer Fehlermeldung über eine fehlende DLL." },
-    { "id": "entwicklung", "name": "Entwicklung", "description": "Editoren und Werkzeuge für die Entwicklung." }
+    {
+      "id": "basis",
+      "name": "Grundausstattung",
+      "description": "Gehört auf jeden frisch aufgesetzten PC."
+    },
+    {
+      "id": "browser",
+      "name": "Browser",
+      "description": "Nur installieren, was der Kunde auch nutzt."
+    },
+    {
+      "id": "technik",
+      "name": "Techniker-Werkzeuge",
+      "description": "Diagnose, Speicheranalyse, Hardware-Auslesen."
+    },
+    {
+      "id": "sicherheit",
+      "name": "Sicherheit",
+      "description": "Zweitmeinung, Aufräumen nach einem Befall, Schutz danach. Nichts davon ist vorausgewählt — was auf den Kundenrechner gehört, entscheidet der Fall, nicht eine Liste."
+    },
+    {
+      "id": "fernwartung",
+      "name": "Fernwartung und Netzwerk",
+      "description": "Zugriff auf entfernte Rechner."
+    },
+    {
+      "id": "rettung",
+      "name": "Datenrettung und Sicherung",
+      "description": "Wenn Daten weg sind — oder bevor sie es werden."
+    },
+    {
+      "id": "belastung",
+      "name": "Belastungstest",
+      "description": "Bringt sporadische Abstürze zum Vorschein, indem es die Hardware unter Last setzt."
+    },
+    {
+      "id": "medien",
+      "name": "Medien und Grafik",
+      "description": "Wiedergabe, Aufnahme, Bildbearbeitung."
+    },
+    {
+      "id": "laufzeit",
+      "name": "Laufzeitumgebungen",
+      "description": "Unterbau, den andere Programme brauchen. Fehlt er, startet die Anwendung mit einer Fehlermeldung über eine fehlende DLL."
+    },
+    {
+      "id": "entwicklung",
+      "name": "Entwicklung",
+      "description": "Editoren und Werkzeuge für die Entwicklung."
+    }
   ],
   "apps": [
     {
@@ -31,7 +71,9 @@
       "name": "Notepad++",
       "category": "basis",
       "wingetId": "Notepad++.Notepad++",
-      "signers": ["NOTEPAD++"],
+      "signers": [
+        "NOTEPAD++"
+      ],
       "description": "Texteditor mit Syntaxhervorhebung, ersetzt den Windows-Editor.",
       "defaultChecked": true
     },
@@ -72,8 +114,42 @@
       "name": "Mozilla Thunderbird",
       "category": "basis",
       "wingetId": "Mozilla.Thunderbird",
-      "signers": ["Mozilla Corporation"],
+      "signers": [
+        "Mozilla Corporation"
+      ],
       "description": "Mailprogramm ohne Office-Lizenz. Kann Outlook-Konten übernehmen.",
+      "defaultChecked": false
+    },
+    {
+      "id": "pdf24",
+      "name": "PDF24 Creator",
+      "category": "basis",
+      "wingetId": "geeksoftwareGmbH.PDF24Creator",
+      "description": "PDFs lokal zusammenfügen, verkleinern, umwandeln und unterschreiben — komplett kostenlos und ohne Cloud-Zwang.",
+      "defaultChecked": false
+    },
+    {
+      "id": "bitwarden",
+      "name": "Bitwarden",
+      "category": "basis",
+      "wingetId": "Bitwarden.Bitwarden",
+      "description": "Quelloffener Passwortmanager mit optionalem Sync über alle Geräte.",
+      "defaultChecked": false
+    },
+    {
+      "id": "localsend",
+      "name": "LocalSend",
+      "category": "basis",
+      "wingetId": "LocalSend.LocalSend",
+      "description": "Dateien und Fotos direkt im lokalen WLAN zwischen PC, Handy und Tablet teilen — ohne Internet oder Konto.",
+      "defaultChecked": false
+    },
+    {
+      "id": "nanazip",
+      "name": "NanaZip",
+      "category": "basis",
+      "wingetId": "M2Team.NanaZip",
+      "description": "Moderner 7-Zip-Ableger mit sauberer Integration ins neue Windows-11-Kontextmenü.",
       "defaultChecked": false
     },
     {
@@ -81,7 +157,9 @@
       "name": "Mozilla Firefox",
       "category": "browser",
       "wingetId": "Mozilla.Firefox.de",
-      "signers": ["Mozilla Corporation"],
+      "signers": [
+        "Mozilla Corporation"
+      ],
       "description": "Deutschsprachige Fassung.",
       "defaultChecked": false
     },
@@ -90,7 +168,9 @@
       "name": "Google Chrome",
       "category": "browser",
       "wingetId": "Google.Chrome",
-      "signers": ["Google LLC"],
+      "signers": [
+        "Google LLC"
+      ],
       "description": "Weit verbreitet, viele Kunden erwarten ihn.",
       "defaultChecked": false
     },
@@ -99,8 +179,26 @@
       "name": "Brave",
       "category": "browser",
       "wingetId": "Brave.Brave",
-      "signers": ["Brave Software, Inc."],
+      "signers": [
+        "Brave Software, Inc."
+      ],
       "description": "Chromium-Basis mit eingebautem Werbeblocker.",
+      "defaultChecked": false
+    },
+    {
+      "id": "librewolf",
+      "name": "LibreWolf",
+      "category": "browser",
+      "wingetId": "LibreWolf.LibreWolf",
+      "description": "Datenschutz-Variante von Firefox ohne Telemetrie und mit vorkonfiguriertem Werbeblocker.",
+      "defaultChecked": false
+    },
+    {
+      "id": "vivaldi",
+      "name": "Vivaldi",
+      "category": "browser",
+      "wingetId": "Vivaldi.Vivaldi",
+      "description": "Anpassbarer Chromium-Browser aus Europa mit Tab-Gruppen, Seitenleiste und integriertem Werbeblocker.",
       "defaultChecked": false
     },
     {
@@ -124,7 +222,9 @@
       "name": "HWiNFO",
       "category": "technik",
       "wingetId": "REALiX.HWiNFO",
-      "signers": ["REALiX, s.r.o."],
+      "signers": [
+        "REALiX, s.r.o."
+      ],
       "description": "Liest alle Sensoren aus: Temperaturen, Spannungen, Taktraten.",
       "defaultChecked": false
     },
@@ -149,7 +249,9 @@
       "name": "BleachBit",
       "category": "technik",
       "wingetId": "BleachBit.BleachBit",
-      "signers": ["Open Source Developer, Andrew Ziem"],
+      "signers": [
+        "Open Source Developer, Andrew Ziem"
+      ],
       "description": "Zusätzliche Bereinigung für Programme, die WinZii nicht abdeckt.",
       "defaultChecked": false
     },
@@ -218,6 +320,38 @@
       "defaultChecked": false
     },
     {
+      "id": "cpuz",
+      "name": "CPU-Z",
+      "category": "technik",
+      "wingetId": "CPUID.CPU-Z",
+      "description": "Zeigt Prozessor, Mainboard, Chipsatz und RAM-Timings kompakt auf einen Blick.",
+      "defaultChecked": false
+    },
+    {
+      "id": "gpuz",
+      "name": "GPU-Z",
+      "category": "technik",
+      "wingetId": "TechPowerUp.GPU-Z",
+      "description": "Detaillierte Grafikkarten- und Sensordaten, BIOS-Version und PCIe-Anbindung.",
+      "defaultChecked": false
+    },
+    {
+      "id": "ddu",
+      "name": "Display Driver Uninstaller (DDU)",
+      "category": "technik",
+      "wingetId": "Wagnardsoft.DisplayDriverUninstaller",
+      "description": "Entfernt kaputte NVIDIA-, AMD- oder Intel-Grafiktreiber restlos — ideal im abgesicherten Modus bei Bildfehlern oder Abstürzen.",
+      "defaultChecked": false
+    },
+    {
+      "id": "unigetui",
+      "name": "UniGetUI",
+      "category": "technik",
+      "wingetId": "Devolutions.UniGetUI",
+      "description": "Grafische Oberfläche für winget und andere Paketquellen — hält Programme bequem aktuell.",
+      "defaultChecked": false
+    },
+    {
       "id": "adwcleaner",
       "name": "AdwCleaner",
       "category": "sicherheit",
@@ -230,7 +364,9 @@
       "name": "Malwarebytes",
       "category": "sicherheit",
       "wingetId": "Malwarebytes.Malwarebytes",
-      "signers": ["Malwarebytes Inc"],
+      "signers": [
+        "Malwarebytes Inc"
+      ],
       "description": "Zweitmeinung neben dem Windows-Defender. Achtung: Die kostenlose Fassung startet als Testversion der Premium-Variante mit Echtzeitschutz — nach 14 Tagen fällt sie auf reines Scannen zurück. Bis dahin laufen zwei Wächter nebeneinander.",
       "defaultChecked": false
     },
@@ -295,7 +431,9 @@
       "name": "AnyDesk",
       "category": "fernwartung",
       "wingetId": "AnyDeskSoftwareGmbH.AnyDesk",
-      "signers": ["AnyDesk Software GmbH"],
+      "signers": [
+        "AnyDesk Software GmbH"
+      ],
       "description": "Fernwartung, im deutschsprachigen Raum weit verbreitet.",
       "defaultChecked": false
     },
@@ -380,6 +518,14 @@
       "defaultChecked": false
     },
     {
+      "id": "hasleobackup",
+      "name": "Hasleo Backup Suite",
+      "category": "rettung",
+      "wingetId": "Hasleo.BackupSuiteFree",
+      "description": "Kostenloses Werkzeug für vollständige Systemabbilder und Festplatten-Klone — auch im gewerblichen Einsatz.",
+      "defaultChecked": false
+    },
+    {
       "id": "occt",
       "name": "OCCT",
       "category": "belastung",
@@ -416,7 +562,9 @@
       "name": "VLC media player",
       "category": "medien",
       "wingetId": "VideoLAN.VLC",
-      "signers": ["VideoLAN"],
+      "signers": [
+        "VideoLAN"
+      ],
       "description": "Spielt praktisch jedes Video- und Audioformat ab.",
       "defaultChecked": true
     },
@@ -453,11 +601,37 @@
       "defaultChecked": false
     },
     {
+      "id": "greenshot",
+      "name": "Greenshot",
+      "category": "medien",
+      "wingetId": "Greenshot.Greenshot",
+      "description": "Leichtes Bildschirmfoto-Werkzeug mit schnellem Editor für Pfeile, Rahmen und Unschärfe.",
+      "defaultChecked": false
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "category": "medien",
+      "wingetId": "Discord.Discord",
+      "description": "Sprach-, Text- und Bildschirmfreigabe für Gruppen, Gaming und Communities.",
+      "defaultChecked": false
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "category": "medien",
+      "wingetId": "Spotify.Spotify",
+      "description": "Musik- und Podcast-Streaming auf dem Desktop.",
+      "defaultChecked": false
+    },
+    {
       "id": "vcredist",
       "name": "Visual C++ Laufzeit 2015-2022",
       "category": "laufzeit",
       "wingetId": "Microsoft.VCRedist.2015+.x64",
-      "signers": ["Microsoft Corporation"],
+      "signers": [
+        "Microsoft Corporation"
+      ],
       "description": "Die mit Abstand häufigste fehlende Abhängigkeit. Fehlt sie, starten viele Programme und Spiele nicht.",
       "defaultChecked": true
     },
@@ -466,7 +640,10 @@
       "name": ".NET Desktop Runtime 8",
       "category": "laufzeit",
       "wingetId": "Microsoft.DotNet.DesktopRuntime.8",
-      "signers": [".NET", "Microsoft Corporation"],
+      "signers": [
+        ".NET",
+        "Microsoft Corporation"
+      ],
       "description": "Nötig für neuere Windows-Programme, die auf .NET aufsetzen.",
       "defaultChecked": false
     },
@@ -475,8 +652,26 @@
       "name": "Edge WebView2",
       "category": "laufzeit",
       "wingetId": "Microsoft.EdgeWebView2Runtime",
-      "signers": ["Microsoft Corporation"],
+      "signers": [
+        "Microsoft Corporation"
+      ],
       "description": "Zeigt Weboberflächen innerhalb anderer Programme an. Auf Windows 11 meist schon vorhanden.",
+      "defaultChecked": false
+    },
+    {
+      "id": "vcredist-x86",
+      "name": "Visual C++ Laufzeit 2015-2022 (x86)",
+      "category": "laufzeit",
+      "wingetId": "Microsoft.VCRedist.2015+.x86",
+      "description": "32-Bit-Gegenstück zur x64-Laufzeit — viele ältere Programme und Spiele verlangen ausdrücklich beide Fassungen.",
+      "defaultChecked": true
+    },
+    {
+      "id": "directx",
+      "name": "DirectX End-User Runtime",
+      "category": "laufzeit",
+      "wingetId": "Microsoft.DirectX",
+      "description": "Ergänzt ältere DirectX-9/10/11-Bibliotheken und behebt fehlende d3dx9-DLL-Meldungen.",
       "defaultChecked": false
     },
     {
@@ -484,7 +679,9 @@
       "name": "Visual Studio Code",
       "category": "entwicklung",
       "wingetId": "Microsoft.VisualStudioCode",
-      "signers": ["Microsoft Corporation"],
+      "signers": [
+        "Microsoft Corporation"
+      ],
       "description": "Editor mit Erweiterungen für nahezu jede Sprache.",
       "defaultChecked": false
     },
@@ -493,7 +690,9 @@
       "name": "Git",
       "category": "entwicklung",
       "wingetId": "Git.Git",
-      "signers": ["Johannes Schindelin"],
+      "signers": [
+        "Johannes Schindelin"
+      ],
       "description": "Versionsverwaltung samt Git Bash.",
       "defaultChecked": false
     },

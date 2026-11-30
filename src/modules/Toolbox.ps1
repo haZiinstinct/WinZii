@@ -116,7 +116,14 @@ function Set-WzDnsServers {
         default      { @() }
     }
 
-    $result = [pscustomobject]@{ Changed = 0; Failed = 0; Adapters = @(); BackupFile = '' }
+    $dohTemplate = switch ($Provider) {
+        'Cloudflare' { 'https://cloudflare-dns.com/dns-query' }
+        'Quad9'      { 'https://dns.quad9.net/dns-query' }
+        'Google'     { 'https://dns.google/dns-query' }
+        default      { '' }
+    }
+
+    $result = [pscustomobject]@{ Changed = 0; Failed = 0; Adapters = @(); BackupFile = ''; DohEnabled = $false }
 
     # Vor jeder Änderung den Vorzustand wegschreiben. »Auto« bedeutet DHCP — ein
     # fest eingetragener Firmen-DNS wäre danach unwiederbringlich weg, und der
@@ -150,6 +157,31 @@ function Set-WzDnsServers {
         } catch {
             $result.Failed++
             Write-WzLog "$($adapter.Name): $($_.Exception.Message)" -Level Warn
+        }
+    }
+
+    # Unter Windows 11 verschlüsseltes DNS-over-HTTPS (DoH) automatisch mit
+    # aktivieren (mit sicherem UDP-Fallback, damit Captive Portals weiter klappen).
+    if (-not $syncHash.DryRun -and $dohTemplate -and $result.Changed -gt 0 -and
+        (Get-Command Add-DnsClientDohServerAddress -ErrorAction SilentlyContinue)) {
+        $dohOk = $true
+        foreach ($ip in $servers) {
+            try {
+                $existing = Get-DnsClientDohServerAddress -ServerAddress $ip -ErrorAction SilentlyContinue
+                if ($existing) {
+                    Set-DnsClientDohServerAddress -ServerAddress $ip -DohTemplate $dohTemplate `
+                        -AllowFallbackToUdp $true -AutoUpgrade $true -ErrorAction Stop
+                } else {
+                    Add-DnsClientDohServerAddress -ServerAddress $ip -DohTemplate $dohTemplate `
+                        -AllowFallbackToUdp $true -AutoUpgrade $true -ErrorAction Stop
+                }
+            } catch {
+                $dohOk = $false
+            }
+        }
+        if ($dohOk) {
+            $result.DohEnabled = $true
+            Write-WzLog (Get-WzText 'tool.logDnsDohEnabled' @{ anbieter = $Provider }) -Level Ok
         }
     }
 
@@ -287,6 +319,7 @@ function Get-WzBloatwareList {
     param([ValidateSet('safe', 'extended')][string]$Level = 'safe')
 
     $catalog = Get-WzCatalog -Name 'bloatware'
+    $safePatterns = @($catalog.safe | ForEach-Object { $_.pattern })
     $patterns = @($catalog.safe)
     if ($Level -eq 'extended') { $patterns += @($catalog.extended) }
 
@@ -300,6 +333,7 @@ function Get-WzBloatwareList {
                     Description = $entry.description
                     FullName    = $package.PackageFullName
                     Pattern     = $entry.pattern
+                    IsSafe      = ($safePatterns -contains $entry.pattern)
                 }
                 break
             }
@@ -501,5 +535,154 @@ function Invoke-WzFirmwareActivation {
     }
 
     Write-WzLog $result.Summary -Level $(if ($result.Activated) { 'Ok' } else { 'Warn' })
+    return $result
+}
+
+function Reset-WzStoreCache {
+    <#
+    .SYNOPSIS
+        Leert den Zwischenspeicher des Microsoft Store und registriert das
+        Store-Paket neu — still, ohne das Store-Fenster aufzureißen.
+    #>
+    [CmdletBinding()]
+    param()
+
+    $result = [pscustomobject]@{ Success = $false; Removed = 0; Summary = '' }
+
+    if ($syncHash.DryRun) {
+        Write-WzLog (Get-WzText 'tool.logStoreResetTest') -Level Test
+        $result.Success = $true
+        $result.Summary = Get-WzText 'core.dryRunSummary'
+        return $result
+    }
+
+    Write-WzLog (Get-WzText 'tool.logStoreResetRunning') -Level Action
+    $localApp = Get-WzUserFolder -Kind 'LocalAppData'
+    if ($localApp) {
+        $cacheDir = Join-Path $localApp 'Packages\Microsoft.WindowsStore_8wekyb3d8bbwe\LocalCache'
+        if (Test-Path -LiteralPath $cacheDir) {
+            foreach ($child in @(Get-ChildItem -LiteralPath $cacheDir -Force -ErrorAction SilentlyContinue)) {
+                try {
+                    Remove-WzTree -LiteralPath $child.FullName
+                    $result.Removed++
+                } catch { }
+            }
+        }
+    }
+
+    $registered = $false
+    try {
+        $storePkg = Get-AppxPackage -Name 'Microsoft.WindowsStore' -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($storePkg -and $storePkg.InstallLocation) {
+            $manifest = Join-Path $storePkg.InstallLocation 'AppxManifest.xml'
+            if (Test-Path -LiteralPath $manifest) {
+                Add-AppxPackage -DisableDevelopmentMode -Register $manifest -ErrorAction Stop
+                $registered = $true
+            }
+        }
+    } catch {
+        Write-WzLog (Get-WzText 'tool.logStoreRegisterWarn' @{ grund = $_.Exception.Message.Split([char]10)[0] }) -Level Warn
+    }
+
+    $result.Success = ($result.Removed -gt 0 -or $registered)
+    $result.Summary = if ($result.Success) {
+        Get-WzText 'tool.storeResetOk' @{ anzahl = $result.Removed }
+    } else {
+        Get-WzText 'tool.storeResetEmpty'
+    }
+    Write-WzLog $result.Summary -Level $(if ($result.Success) { 'Ok' } else { 'Info' })
+    return $result
+}
+
+function Repair-WzIconCache {
+    <#
+    .SYNOPSIS
+        Baut den Icon- und Vorschaubilder-Cache des Windows-Explorers neu auf.
+        Behebt weiße oder kaputte Desktop- und Taskleistensymbole.
+    #>
+    [CmdletBinding()]
+    param()
+
+    $result = [pscustomobject]@{ Success = $false; Removed = 0; Summary = '' }
+
+    if ($syncHash.DryRun) {
+        Write-WzLog (Get-WzText 'tool.logIconCacheTest') -Level Test
+        $result.Success = $true
+        $result.Summary = Get-WzText 'core.dryRunSummary'
+        return $result
+    }
+
+    Write-WzLog (Get-WzText 'tool.logIconCacheRunning') -Level Action
+    $localApp = Get-WzUserFolder -Kind 'LocalAppData'
+
+    try {
+        Get-Process -Name 'explorer' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+        Start-Sleep -Milliseconds 900
+
+        if ($localApp) {
+            $targets = @(
+                (Join-Path $localApp 'IconCache.db')
+            )
+            $explorerDir = Join-Path $localApp 'Microsoft\Windows\Explorer'
+            if (Test-Path -LiteralPath $explorerDir) {
+                $targets += @(Get-ChildItem -LiteralPath $explorerDir -Force -ErrorAction SilentlyContinue |
+                    Where-Object { -not $_.PSIsContainer -and ($_.Name -like 'iconcache*.db' -or $_.Name -like 'thumbcache*.db') } |
+                    ForEach-Object { $_.FullName })
+            }
+            foreach ($file in $targets) {
+                if (-not (Test-Path -LiteralPath $file)) { continue }
+                try {
+                    Remove-Item -LiteralPath $file -Force -ErrorAction Stop
+                    $result.Removed++
+                } catch { }
+            }
+        }
+
+        $ie4uinit = Join-Path $env:SystemRoot 'System32\ie4uinit.exe'
+        if (Test-Path -LiteralPath $ie4uinit) {
+            [void](Invoke-WzProcess -FilePath $ie4uinit -Arguments '-show' -TimeoutSeconds 15)
+        }
+    } finally {
+        Start-Process 'explorer.exe'
+    }
+
+    $result.Success = $true
+    $result.Summary = Get-WzText 'tool.iconCacheOk' @{ anzahl = $result.Removed }
+    Write-WzLog $result.Summary -Level Ok
+    return $result
+}
+
+function Invoke-WzReboot {
+    <#
+    .SYNOPSIS
+        Startet Windows neu — auf Wunsch direkt in die UEFI/BIOS-Oberfläche
+        (shutdown /r /fw). Im Testmodus passiert nichts.
+    #>
+    [CmdletBinding()]
+    param([switch]$ToFirmware)
+
+    $result = [pscustomobject]@{ Success = $false; Summary = '' }
+
+    if ($syncHash.DryRun) {
+        if ($ToFirmware) { Write-WzLog (Get-WzText 'tool.logUefiRebootTest') -Level Test }
+        else { Write-WzLog (Get-WzText 'tool.logRebootTest') -Level Test }
+        $result.Success = $true
+        $result.Summary = Get-WzText 'core.dryRunSummary'
+        return $result
+    }
+
+    $args = if ($ToFirmware) { '/r /fw /t 3' } else { '/r /t 3' }
+    if ($ToFirmware) { Write-WzLog (Get-WzText 'tool.logUefiRebootRunning') -Level Action }
+    else { Write-WzLog (Get-WzText 'tool.logRebootRunning') -Level Action }
+
+    $run = Invoke-WzProcess -FilePath 'shutdown.exe' -Arguments $args -TimeoutSeconds 30
+    $result.Success = ($run.ExitCode -eq 0)
+    $result.Summary = if ($result.Success) {
+        if ($ToFirmware) { Get-WzText 'tool.uefiRebootOk' } else { Get-WzText 'tool.rebootOk' }
+    } else {
+        if ($ToFirmware) { Get-WzText 'tool.uefiRebootFail' @{ code = $run.ExitCode } }
+        else { Get-WzText 'tool.rebootFail' @{ code = $run.ExitCode } }
+    }
+    Write-WzLog $result.Summary -Level $(if ($result.Success) { 'Ok' } else { 'Warn' })
     return $result
 }

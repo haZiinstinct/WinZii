@@ -290,6 +290,22 @@
       "brave-cache": {
         "name": "Brave Browser",
         "description": "Brave browser cache. Sign-ins, bookmarks, and passwords remain intact."
+      },
+      "gpu-shader-cache": {
+        "name": "DirectX and GPU shader cache",
+        "description": "Cached shaders from DirectX, NVIDIA and AMD. Often several gigabytes and helpful after GPU driver updates — games briefly rebuild shaders on next launch."
+      },
+      "vivaldi-cache": {
+        "name": "Vivaldi",
+        "description": "Vivaldi browser cache. Logins, bookmarks and passwords stay untouched."
+      },
+      "opera-cache": {
+        "name": "Opera / Opera GX",
+        "description": "Opera and Opera GX browser cache. Logins, bookmarks and passwords stay untouched."
+      },
+      "librewolf-cache": {
+        "name": "LibreWolf",
+        "description": "LibreWolf browser cache. Bookmarks and settings stay untouched."
       }
     }
   },
@@ -931,6 +947,55 @@
       },
       "windowsterminal": {
         "description": "A terminal with tabs for PowerShell, Command Prompt and WSL."
+      },
+      "pdf24": {
+        "description": "Merge, compress, convert and sign PDFs locally — completely free and without a cloud account."
+      },
+      "bitwarden": {
+        "description": "Open-source password manager with optional cross-device sync."
+      },
+      "localsend": {
+        "description": "Share files and photos directly over local Wi-Fi between PC, phone and tablet — no internet or account required."
+      },
+      "nanazip": {
+        "description": "Modern 7-Zip fork with clean integration into the new Windows 11 context menu."
+      },
+      "librewolf": {
+        "description": "Privacy-focused Firefox fork without telemetry and with preconfigured ad blocking."
+      },
+      "vivaldi": {
+        "description": "Customisable European Chromium browser with tab stacks, sidebar and built-in ad blocker."
+      },
+      "cpuz": {
+        "description": "Compact overview of processor, motherboard, chipset and memory timings."
+      },
+      "gpuz": {
+        "description": "Detailed graphics card and sensor readings, BIOS version and PCIe link width."
+      },
+      "ddu": {
+        "description": "Completely removes broken NVIDIA, AMD or Intel graphics drivers — ideal in Safe Mode when troubleshooting display glitches or crashes."
+      },
+      "unigetui": {
+        "description": "Graphical front end for winget and other package sources — keeps apps up to date effortlessly."
+      },
+      "hasleobackup": {
+        "description": "Free tool for full system image backups and disk cloning — free even for commercial use."
+      },
+      "vcredist-x86": {
+        "name": "Visual C++ Runtime 2015-2022 (x86)",
+        "description": "32-bit companion to the x64 runtime — many older programs and games explicitly require both."
+      },
+      "directx": {
+        "description": "Installs legacy DirectX 9/10/11 libraries and fixes missing d3dx9 DLL errors."
+      },
+      "greenshot": {
+        "description": "Lightweight screenshot tool with a fast editor for arrows, highlights and obfuscation."
+      },
+      "discord": {
+        "description": "Voice, text and screen sharing for groups, gaming and communities."
+      },
+      "spotify": {
+        "description": "Music and podcast streaming on the desktop."
       }
     }
   },
@@ -1193,6 +1258,26 @@
       "priv-location-off": {
         "name": "Disable Windows location tracking system-wide",
         "description": "Blocks the Windows location service for the system and apps. Automatic time zone and local weather detection will require manual selection afterwards."
+      },
+      "perf-long-paths": {
+        "name": "Enable long file paths (> 260 characters)",
+        "description": "Lifts the legacy 260-character path limit. Prevents copy and backup failures on deeply nested folders with no side effects."
+      },
+      "perf-win11-taskbar-left": {
+        "name": "Align Windows 11 taskbar to the left",
+        "description": "Moves the Start button and pinned icons back to the left edge of the taskbar, like on Windows 10."
+      },
+      "perf-mouse-accel-off": {
+        "name": "Disable mouse acceleration",
+        "description": "Turns off “Enhance pointer precision” so mouse movement stays 1:1 and predictable. Takes effect after sign-out or restart."
+      },
+      "perf-numlock-boot": {
+        "name": "Turn NumLock on at startup",
+        "description": "Enables the numeric keypad by default when signing in."
+      },
+      "perf-show-hidden": {
+        "name": "Show hidden files in Explorer",
+        "description": "Makes hidden folders such as AppData permanently visible in File Explorer — handy for maintenance and troubleshooting."
       }
     }
   }

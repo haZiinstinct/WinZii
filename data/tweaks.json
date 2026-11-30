@@ -34,46 +34,6 @@
   ],
   "tweaks": [
     {
-      "id": "perf-fast-startup-off",
-      "category": "performance",
-      "level": "soft",
-      "risk": "medium",
-      "name": "Schnellstart abschalten",
-      "description": "Der Schnellstart fährt Windows nur scheinbar herunter. Das verursacht Probleme mit Treibern, Updates und Dual-Boot — und Neustarts helfen dann nicht mehr bei der Fehlersuche. Der Preis: Ohne Schnellstart dauert jeder Kaltstart zehn bis dreißig Sekunden länger. Bei Treiber- oder Update-Problemen und bei Dual-Boot lohnt sich das — sonst besser eingeschaltet lassen.",
-      "defaultChecked": false,
-      "appliesTo": "all",
-      "requiresReboot": false,
-      "actions": [
-        {
-          "type": "registry",
-          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
-          "name": "HiberbootEnabled",
-          "valueType": "DWord",
-          "value": 0
-        }
-      ]
-    },
-    {
-      "id": "perf-startup-delay",
-      "category": "performance",
-      "level": "soft",
-      "risk": "medium",
-      "name": "Verzögerung der Autostart-Programme entfernen",
-      "description": "Windows wartet nach der Anmeldung künstlich etwa zehn Sekunden, bevor Autostart-Programme laufen. Auf schnellen PCs ist das unnötig. Auf schwacher Hardware dagegen kontraproduktiv: Alle Autostart-Programme starten dann gleichzeitig mit dem Desktop, und die erste Minute nach der Anmeldung fühlt sich zäher an. Wirkt ab der nächsten Anmeldung.",
-      "defaultChecked": false,
-      "appliesTo": "all",
-      "requiresReboot": true,
-      "actions": [
-        {
-          "type": "registry",
-          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
-          "name": "StartupDelayInMSec",
-          "valueType": "DWord",
-          "value": 0
-        }
-      ]
-    },
-    {
       "id": "perf-menu-delay",
       "category": "performance",
       "level": "soft",
@@ -149,47 +109,6 @@
           "type": "registry",
           "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
           "name": "EnableTransparency",
-          "valueType": "DWord",
-          "value": 0
-        }
-      ]
-    },
-    {
-      "id": "perf-animations-off",
-      "category": "performance",
-      "level": "soft",
-      "risk": "medium",
-      "name": "Fensteranimationen abschalten",
-      "description": "Schaltet die Animation beim Minimieren und Maximieren ab und stellt die visuellen Effekte auf »Benutzerdefiniert«, damit Windows diese Einzeleinstellung auch beachtet. Spürbar auf schwacher Hardware, sieht dafür nüchterner aus.",
-      "defaultChecked": false,
-      "appliesTo": "all",
-      "requiresReboot": true,
-      "actions": [
-        {
-          "type": "registry",
-          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
-          "name": "VisualFXSetting",
-          "valueType": "DWord",
-          "value": 2
-        },
-        {
-          "type": "registry",
-          "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics",
-          "name": "MinAnimate",
-          "valueType": "String",
-          "value": "0"
-        },
-        {
-          "type": "registry",
-          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-          "name": "TaskbarAnimations",
-          "valueType": "DWord",
-          "value": 0
-        },
-        {
-          "type": "registry",
-          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-          "name": "ListviewAlphaSelect",
           "valueType": "DWord",
           "value": 0
         }
@@ -307,6 +226,47 @@
       ]
     },
     {
+      "id": "perf-win11-endtask",
+      "category": "performance",
+      "level": "soft",
+      "risk": "low",
+      "name": "»Task beenden« im Taskleisten-Rechtsklick aktivieren",
+      "description": "Ergänzt den Befehl »Task beenden« direkt im Kontextmenü der Taskleiste — hängende Programme lassen sich ohne Task-Manager sofort schließen.",
+      "defaultChecked": true,
+      "appliesTo": "win11",
+      "minBuild": 22621,
+      "requiresReboot": false,
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+          "name": "TaskbarEndTask",
+          "valueType": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "perf-long-paths",
+      "category": "performance",
+      "level": "soft",
+      "risk": "low",
+      "name": "Lange Dateipfade (> 260 Zeichen) freischalten",
+      "description": "Hebt die historische 260-Zeichen-Grenze für Dateipfade auf. Verhindert Abbrüche bei tiefen Projektordnern, Backups und Datenübernahmen — ohne Nebeneffekte.",
+      "defaultChecked": true,
+      "appliesTo": "all",
+      "requiresReboot": false,
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+          "name": "LongPathsEnabled",
+          "valueType": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
       "id": "perf-win11-contextmenu",
       "category": "performance",
       "level": "soft",
@@ -327,23 +287,177 @@
       ]
     },
     {
-      "id": "perf-win11-endtask",
+      "id": "perf-win11-taskbar-left",
       "category": "performance",
       "level": "soft",
       "risk": "low",
-      "name": "»Task beenden« im Taskleisten-Rechtsklick aktivieren",
-      "description": "Ergänzt den Befehl »Task beenden« direkt im Kontextmenü der Taskleiste — hängende Programme lassen sich ohne Task-Manager sofort schließen.",
-      "defaultChecked": true,
+      "name": "Taskleiste linksbündig ausrichten",
+      "description": "Rückt das Startmenü und die angehefteten Symbole unter Windows 11 wieder an den linken Rand — wie von Windows 10 gewohnt.",
+      "defaultChecked": false,
       "appliesTo": "win11",
-      "minBuild": 22621,
       "requiresReboot": false,
       "actions": [
         {
           "type": "registry",
-          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
-          "name": "TaskbarEndTask",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAl",
+          "valueType": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "perf-mouse-accel-off",
+      "category": "performance",
+      "level": "soft",
+      "risk": "low",
+      "name": "Mausbeschleunigung abschalten",
+      "description": "Schaltet »Zeigerbeschleunigung verbessern« ab, sodass Mausbewegungen 1:1 und präzise umgesetzt werden. Greift nach Abmeldung oder Neustart.",
+      "defaultChecked": false,
+      "appliesTo": "all",
+      "requiresReboot": true,
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Control Panel\\Mouse",
+          "name": "MouseSpeed",
+          "valueType": "String",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Control Panel\\Mouse",
+          "name": "MouseThreshold1",
+          "valueType": "String",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Control Panel\\Mouse",
+          "name": "MouseThreshold2",
+          "valueType": "String",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "perf-numlock-boot",
+      "category": "performance",
+      "level": "soft",
+      "risk": "low",
+      "name": "NumLock beim Start einschalten",
+      "description": "Aktiviert den Ziffernblock für den angemeldeten Benutzer standardmäßig beim Anmelden.",
+      "defaultChecked": false,
+      "appliesTo": "all",
+      "requiresReboot": true,
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Control Panel\\Keyboard",
+          "name": "InitialKeyboardIndicators",
+          "valueType": "String",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "perf-show-hidden",
+      "category": "performance",
+      "level": "soft",
+      "risk": "low",
+      "name": "Versteckte Dateien im Explorer anzeigen",
+      "description": "Zeigt versteckte Ordner wie AppData im Explorer dauerhaft an — hilfreich bei Wartung und Fehlersuche.",
+      "defaultChecked": false,
+      "appliesTo": "all",
+      "requiresReboot": false,
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Hidden",
           "valueType": "DWord",
           "value": 1
+        }
+      ]
+    },
+    {
+      "id": "perf-fast-startup-off",
+      "category": "performance",
+      "level": "soft",
+      "risk": "medium",
+      "name": "Schnellstart abschalten",
+      "description": "Der Schnellstart fährt Windows nur scheinbar herunter. Das verursacht Probleme mit Treibern, Updates und Dual-Boot — und Neustarts helfen dann nicht mehr bei der Fehlersuche. Der Preis: Ohne Schnellstart dauert jeder Kaltstart zehn bis dreißig Sekunden länger. Bei Treiber- oder Update-Problemen und bei Dual-Boot lohnt sich das — sonst besser eingeschaltet lassen.",
+      "defaultChecked": false,
+      "appliesTo": "all",
+      "requiresReboot": false,
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+          "name": "HiberbootEnabled",
+          "valueType": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "perf-startup-delay",
+      "category": "performance",
+      "level": "soft",
+      "risk": "medium",
+      "name": "Verzögerung der Autostart-Programme entfernen",
+      "description": "Windows wartet nach der Anmeldung künstlich etwa zehn Sekunden, bevor Autostart-Programme laufen. Auf schnellen PCs ist das unnötig. Auf schwacher Hardware dagegen kontraproduktiv: Alle Autostart-Programme starten dann gleichzeitig mit dem Desktop, und die erste Minute nach der Anmeldung fühlt sich zäher an. Wirkt ab der nächsten Anmeldung.",
+      "defaultChecked": false,
+      "appliesTo": "all",
+      "requiresReboot": true,
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+          "name": "StartupDelayInMSec",
+          "valueType": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "perf-animations-off",
+      "category": "performance",
+      "level": "soft",
+      "risk": "medium",
+      "name": "Fensteranimationen abschalten",
+      "description": "Schaltet die Animation beim Minimieren und Maximieren ab und stellt die visuellen Effekte auf »Benutzerdefiniert«, damit Windows diese Einzeleinstellung auch beachtet. Spürbar auf schwacher Hardware, sieht dafür nüchterner aus.",
+      "defaultChecked": false,
+      "appliesTo": "all",
+      "requiresReboot": true,
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+          "name": "VisualFXSetting",
+          "valueType": "DWord",
+          "value": 2
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics",
+          "name": "MinAnimate",
+          "valueType": "String",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAnimations",
+          "valueType": "DWord",
+          "value": 0
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ListviewAlphaSelect",
+          "valueType": "DWord",
+          "value": 0
         }
       ]
     },
@@ -1180,33 +1294,6 @@
       ]
     },
     {
-      "id": "priv-app-tracking",
-      "category": "privacy",
-      "level": "soft",
-      "risk": "low",
-      "name": "Programmnutzung nicht protokollieren",
-      "description": "Windows merkt sich nicht mehr, welche Programme wie oft gestartet werden. Die Liste »Meistverwendet« im Startmenü bleibt dann leer.",
-      "defaultChecked": false,
-      "appliesTo": "all",
-      "requiresReboot": false,
-      "actions": [
-        {
-          "type": "registry",
-          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-          "name": "Start_TrackProgs",
-          "valueType": "DWord",
-          "value": 0
-        },
-        {
-          "type": "registry",
-          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
-          "name": "Start_TrackDocs",
-          "valueType": "DWord",
-          "value": 0
-        }
-      ]
-    },
-    {
       "id": "priv-clipboard-cloud",
       "category": "privacy",
       "level": "soft",
@@ -1228,6 +1315,33 @@
           "type": "registry",
           "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
           "name": "EnableCdp",
+          "valueType": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "priv-app-tracking",
+      "category": "privacy",
+      "level": "soft",
+      "risk": "low",
+      "name": "Programmnutzung nicht protokollieren",
+      "description": "Windows merkt sich nicht mehr, welche Programme wie oft gestartet werden. Die Liste »Meistverwendet« im Startmenü bleibt dann leer.",
+      "defaultChecked": false,
+      "appliesTo": "all",
+      "requiresReboot": false,
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackProgs",
+          "valueType": "DWord",
+          "value": 0
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackDocs",
           "valueType": "DWord",
           "value": 0
         }
@@ -1391,26 +1505,6 @@
       ]
     },
     {
-      "id": "sec-llmnr-off",
-      "category": "security",
-      "level": "soft",
-      "risk": "medium",
-      "name": "LLMNR-Namensauflösung abschalten",
-      "description": "LLMNR wird in Netzwerken genutzt, um Anmeldedaten abzufangen (Responder-Angriffe). In reinen Heimnetzen ohne Server ist das Abschalten unkritisch, in Firmennetzen vorher prüfen.",
-      "defaultChecked": false,
-      "appliesTo": "all",
-      "requiresReboot": true,
-      "actions": [
-        {
-          "type": "registry",
-          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient",
-          "name": "EnableMulticast",
-          "valueType": "DWord",
-          "value": 0
-        }
-      ]
-    },
-    {
       "id": "sec-wdigest-off",
       "category": "security",
       "level": "soft",
@@ -1454,26 +1548,6 @@
           "name": "ShellSmartScreenLevel",
           "valueType": "String",
           "value": "Warn"
-        }
-      ]
-    },
-    {
-      "id": "sec-defender-network",
-      "category": "security",
-      "level": "soft",
-      "risk": "medium",
-      "name": "Netzwerkschutz des Defenders einschalten",
-      "description": "Blockiert Verbindungen zu Adressen, die Microsoft als bösartig führt — auch aus Programmen heraus, die keinen Browser benutzen. Wirkt gegen den Nachladeschritt, der bei fast jedem Befall kommt. Setzt den Cloud-Schutz voraus (eigener Eintrag) und kann Branchensoftware mit ungewöhnlichen Verbindungen aussperren; deshalb nicht vorausgewählt. Als Richtlinie gesetzt: In der Windows-Sicherheit erscheint die Einstellung danach als »von Ihrer Organisation verwaltet« und lässt sich dort nicht mehr umschalten.",
-      "defaultChecked": false,
-      "appliesTo": "all",
-      "requiresReboot": false,
-      "actions": [
-        {
-          "type": "registry",
-          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection",
-          "name": "EnableNetworkProtection",
-          "valueType": "DWord",
-          "value": 1
         }
       ]
     },
@@ -1554,6 +1628,46 @@
           "type": "registry",
           "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Spynet",
           "name": "SubmitSamplesConsent",
+          "valueType": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "sec-llmnr-off",
+      "category": "security",
+      "level": "soft",
+      "risk": "medium",
+      "name": "LLMNR-Namensauflösung abschalten",
+      "description": "LLMNR wird in Netzwerken genutzt, um Anmeldedaten abzufangen (Responder-Angriffe). In reinen Heimnetzen ohne Server ist das Abschalten unkritisch, in Firmennetzen vorher prüfen.",
+      "defaultChecked": false,
+      "appliesTo": "all",
+      "requiresReboot": true,
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient",
+          "name": "EnableMulticast",
+          "valueType": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "sec-defender-network",
+      "category": "security",
+      "level": "soft",
+      "risk": "medium",
+      "name": "Netzwerkschutz des Defenders einschalten",
+      "description": "Blockiert Verbindungen zu Adressen, die Microsoft als bösartig führt — auch aus Programmen heraus, die keinen Browser benutzen. Wirkt gegen den Nachladeschritt, der bei fast jedem Befall kommt. Setzt den Cloud-Schutz voraus (eigener Eintrag) und kann Branchensoftware mit ungewöhnlichen Verbindungen aussperren; deshalb nicht vorausgewählt. Als Richtlinie gesetzt: In der Windows-Sicherheit erscheint die Einstellung danach als »von Ihrer Organisation verwaltet« und lässt sich dort nicht mehr umschalten.",
+      "defaultChecked": false,
+      "appliesTo": "all",
+      "requiresReboot": false,
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Windows Defender Exploit Guard\\Network Protection",
+          "name": "EnableNetworkProtection",
           "valueType": "DWord",
           "value": 1
         }

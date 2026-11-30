@@ -6,8 +6,9 @@
     <TextBlock Style="{DynamicResource WzPageLead}"
                Text="{DynamicResource L.unin.lead}" />
 
-    <Border Style="{DynamicResource WzCardStatic}">
+    <Border Style="{DynamicResource WzCardStatic}" Margin="0,0,0,16">
         <StackPanel>
+            <TextBlock Text="{DynamicResource L.unin.programsEyebrow}" Style="{DynamicResource WzEyebrow}" />
             <TextBlock Name="UninstallTitle" Text="{DynamicResource L.unin.listTitle}" Style="{DynamicResource WzCardTitle}" />
 
             <Grid Margin="0,0,0,12">
@@ -29,6 +30,33 @@
             </Grid>
 
             <StackPanel Name="UninstallList" />
+        </StackPanel>
+    </Border>
+
+    <!-- Vorinstallierte Windows-Apps (Bloatware) -->
+    <Border Style="{DynamicResource WzCardStatic}">
+        <StackPanel>
+            <Grid>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="{DynamicResource L.tool.bloatEyebrow}" Style="{DynamicResource WzEyebrow}" />
+                    <TextBlock Name="UninBloatTitle" Text="{DynamicResource L.tool.bloatTitle}" Style="{DynamicResource WzCardTitle}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Button Name="UninBtnBloatSafe" Style="{DynamicResource WzBtnChip}" Margin="0,0,4,0"
+                            Content="{DynamicResource L.unin.btnBloatSafe}" IsEnabled="False" />
+                    <Button Name="UninBtnBloatNone" Style="{DynamicResource WzBtnChip}"
+                            Content="{DynamicResource L.unin.btnBloatNone}" IsEnabled="False" />
+                </StackPanel>
+            </Grid>
+            <TextBlock Style="{DynamicResource WzHint}" Margin="0,0,0,12"
+                       Text="{DynamicResource L.tool.bloatHint}" />
+            <WrapPanel Margin="0,0,0,10">
+                <Button Name="UninBtnBloatScan" Style="{DynamicResource WzBtnSecondary}" Margin="0,0,8,8"
+                        Content="{DynamicResource L.tool.btnBloatScan}" />
+                <Button Name="UninBtnBloatRemove" Style="{DynamicResource WzBtnDanger}" Margin="0,0,8,8"
+                        Content="{DynamicResource L.tool.btnBloatRemove}" IsEnabled="False" />
+            </WrapPanel>
+            <StackPanel Name="UninBloatList" />
         </StackPanel>
     </Border>
 </StackPanel>

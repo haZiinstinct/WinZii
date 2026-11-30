@@ -24,6 +24,19 @@ function Initialize-WzUninstallPage {
         Update-WzUninstallView
     })
     $syncHash.UninstallSort.Add_SelectionChanged({ Update-WzUninstallView })
+
+    $syncHash.UninBtnBloatScan.Add_Click({ Start-WzBloatwareScan })
+    $syncHash.UninBtnBloatRemove.Add_Click({ Start-WzBloatwareRemove })
+    $syncHash.UninBtnBloatSafe.Add_Click({
+        foreach ($box in @($syncHash.UninBloatBoxes)) {
+            $box.IsChecked = [bool]$box.Tag.IsSafe
+        }
+        Update-WzBloatwareSelection
+    })
+    $syncHash.UninBtnBloatNone.Add_Click({
+        foreach ($box in @($syncHash.UninBloatBoxes)) { $box.IsChecked = $false }
+        Update-WzBloatwareSelection
+    })
 }
 
 function Update-WzUninstallPage {
@@ -222,5 +235,101 @@ function Start-WzUninstallSelected {
                 -Items @($cleanup.Details)
             Start-WzUninstallScan
         }
+    }.GetNewClosure()
+}
+
+# --- Vorinstallierte Windows-Apps (Bloatware) ------------------------------
+
+function Start-WzBloatwareScan {
+    $syncHash.UninBloatTitle.Text = Get-WzText 'tool.checking'
+    $syncHash.UninBloatList.Children.Clear()
+    $syncHash.UninBtnBloatSafe.IsEnabled = $false
+    $syncHash.UninBtnBloatNone.IsEnabled = $false
+    $syncHash.UninBtnBloatRemove.IsEnabled = $false
+
+    Invoke-WzTask -Name (Get-WzText 'tool.taskBloatScan') -Silent -ScriptBlock {
+        Get-WzBloatwareList -Level 'extended'
+    } -OnComplete {
+        param($packages)
+        if ($null -eq $packages) {
+            $syncHash.UninBloatPackages = @()
+            $syncHash.UninBloatTitle.Text = Get-WzText 'tool.bloatUnreadable'
+            $syncHash.UninBloatList.Children.Clear()
+            return
+        }
+        $packages = @($packages)
+        $syncHash.UninBloatPackages = $packages
+
+        $syncHash.UninBloatTitle.Text = if ($packages.Count -eq 0) {
+            Get-WzText 'tool.bloatNone'
+        } else {
+            Get-WzText 'tool.bloatCount' @{ anzahl = $packages.Count }
+        }
+
+        $container = $syncHash.UninBloatList
+        $container.Children.Clear()
+        $syncHash.UninBloatBoxes = @()
+
+        # Sichere Pakete zuerst, erweiterte darunter
+        $ordered = @($packages | Sort-Object @{ Expression = { -not $_.IsSafe } }, DisplayName)
+        foreach ($package in $ordered) {
+            $desc = $package.Description
+            if (-not $package.IsSafe) {
+                $desc = "$desc $(Get-WzText 'unin.bloatExtendedTag')"
+            }
+            $item = [pscustomobject]@{
+                name        = $package.DisplayName
+                description = $desc
+            }
+            $row = New-WzCheckRow -Item $item -IsChecked $false
+            $row.CheckBox.Tag = $package
+            $row.CheckBox.Add_Click({ Update-WzBloatwareSelection })
+            [void]$container.Children.Add($row.Row)
+            $syncHash.UninBloatBoxes += $row.CheckBox
+        }
+
+        $hasItems = ($packages.Count -gt 0)
+        $syncHash.UninBtnBloatSafe.IsEnabled = $hasItems
+        $syncHash.UninBtnBloatNone.IsEnabled = $hasItems
+        Update-WzBloatwareSelection
+        if ($hasItems) {
+            Write-WzLog (Get-WzText 'tool.logBloatFound' @{ anzahl = $packages.Count }) -Level Info
+        }
+    }
+}
+
+function Update-WzBloatwareSelection {
+    $count = @($syncHash.UninBloatBoxes | Where-Object { $_.IsChecked }).Count
+    $syncHash.UninBtnBloatRemove.IsEnabled = ($count -gt 0)
+}
+
+function Start-WzBloatwareRemove {
+    $selected = @($syncHash.UninBloatBoxes | Where-Object { $_.IsChecked } | ForEach-Object { $_.Tag })
+    if ($selected.Count -eq 0) { return }
+
+    $answer = Show-WzConfirm -Title (Get-WzText 'tool.bloatDialogTitle') `
+        -Message (Get-WzText 'tool.bloatMessage' @{ anzahl = $selected.Count }) `
+        -Items @($selected | ForEach-Object { $_.DisplayName }) `
+        -ConfirmText (Get-WzText 'tool.btnRemove2') -Danger
+    if (-not $answer.Confirmed) { return }
+
+    Invoke-WzTask -Name (Get-WzText 'tool.taskBloatRemove') -ArgumentList (, $selected) -ScriptBlock {
+        param($packages)
+        Remove-WzBloatware -Packages $packages
+    } -OnComplete {
+        param($result)
+        if (-not $result) { return }
+        if ($result.Removed -gt 0) {
+            $removedNames = if ($result.PSObject.Properties['RemovedNames']) { @($result.RemovedNames) } else { @() }
+            Add-WzAction -Area 'Vorinstallierte Apps' `
+                -Summary (Get-WzText 'tool.actionBloat' @{ anzahl = $result.Removed }) `
+                -Detail $removedNames
+        }
+
+        $message = Get-WzText 'tool.bloatDoneMessage' @{ entfernt = $result.Removed; fehlgeschlagen = $result.Failed }
+        if ($result.RecordFile) { $message += Get-WzText 'tool.bloatRecordHint' }
+        Show-WzInfo -Title (Get-WzText 'tool.doneTitle') -Message $message `
+            -Items @($result.RecordFile | Where-Object { $_ })
+        Start-WzBloatwareScan
     }.GetNewClosure()
 }

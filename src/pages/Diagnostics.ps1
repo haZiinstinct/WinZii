@@ -11,10 +11,8 @@ function Initialize-WzDiagnosticsPage {
 
     $syncHash.DiagBtnScan.Add_Click({ Start-WzDiagnosticsScan })
     $syncHash.DiagBtnReport.Add_Click({ Start-WzDiagnosticsReport })
-    $syncHash.DiagBtnSfc.Add_Click({ Start-WzRepairTool -Kind 'sfc' })
-    $syncHash.DiagBtnDism.Add_Click({ Start-WzRepairTool -Kind 'dism' })
-    $syncHash.DiagBtnChkdsk.Add_Click({ Start-WzRepairTool -Kind 'chkdsk' })
     $syncHash.DiagBtnBattery.Add_Click({ Start-WzBatteryReport })
+    $syncHash.DiagBtnEnergy.Add_Click({ Start-WzEnergyReport })
     $syncHash.DiagBtnHealth.Add_Click({ Start-WzHealthCheck })
     $syncHash.DiagBtnMemDiag.Add_Click({ Start-WzMemoryDiagnostic })
 
@@ -303,41 +301,6 @@ function Start-WzDiagnosticsReport {
     }
 }
 
-function Start-WzRepairTool {
-    param([ValidateSet('sfc', 'dism', 'chkdsk')][string]$Kind)
-
-    $config = switch ($Kind) {
-        'sfc' {
-            @{ Title = (Get-WzText 'diag.sfcTitle')
-               Message = (Get-WzText 'diag.sfcMessage')
-               Block = { Invoke-WzSfc } }
-        }
-        'dism' {
-            @{ Title = (Get-WzText 'diag.dismTitle')
-               Message = (Get-WzText 'diag.dismMessage')
-               Block = { Invoke-WzDismRepair -Action RestoreHealth } }
-        }
-        'chkdsk' {
-            @{ Title = (Get-WzText 'diag.chkdskTitle')
-               Message = (Get-WzText 'diag.chkdskMessage')
-               Block = { Invoke-WzChkdsk } }
-        }
-    }
-
-    $answer = Show-WzConfirm -Title $config.Title -Message $config.Message -ConfirmText (Get-WzText 'diag.btnStart')
-    if (-not $answer.Confirmed) { return }
-
-    Invoke-WzTask -Name $config.Title -ScriptBlock $config.Block -OnComplete {
-        param($result)
-        if (-not $result) { return }
-        if ($result.Success -and -not $syncHash.DryRun) {
-            $needsReboot = [bool]($result.PSObject.Properties['RebootRequired'] -and $result.RebootRequired)
-            Add-WzAction -Area 'Reparatur' -Summary "$($config.Title): $($result.Summary)" -RebootRequired:$needsReboot
-        }
-        Show-WzInfo -Title $config.Title -Message $result.Summary
-    }.GetNewClosure()
-}
-
 function Start-WzBatteryReport {
     Invoke-WzTask -Name (Get-WzText 'diag.taskBattery') -ScriptBlock {
         New-WzBatteryReport
@@ -347,6 +310,24 @@ function Start-WzBatteryReport {
             Start-Process $file
         } else {
             Show-WzInfo -Title (Get-WzText 'diag.noBatteryTitle') -Message (Get-WzText 'diag.noBatteryMessage')
+        }
+    }
+}
+
+function Start-WzEnergyReport {
+    $answer = Show-WzConfirm -Title (Get-WzText 'diag.energyTitle') `
+        -Message (Get-WzText 'diag.energyMessage') `
+        -ConfirmText (Get-WzText 'diag.btnStart')
+    if (-not $answer.Confirmed) { return }
+
+    Invoke-WzTask -Name (Get-WzText 'diag.taskEnergy') -ScriptBlock {
+        New-WzEnergyReport
+    } -OnComplete {
+        param($file)
+        if ($file) {
+            Start-Process $file
+        } else {
+            Show-WzInfo -Title (Get-WzText 'diag.energyTitle') -Message (Get-WzText 'diag.energyFailMessage')
         }
     }
 }

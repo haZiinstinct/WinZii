@@ -564,6 +564,11 @@ function Get-WzSecurityInfo {
     $activation = Get-WzActivationStatus
     $info.Activation = $activation.Text
     $info.ActivationOk = $activation.Ok
+    $info.HasFirmwareKey = $false
+    try {
+        $sl = Get-CimInstance -ClassName SoftwareLicensingService -ErrorAction Stop
+        if ($sl -and $sl.OA3xOriginalProductKey) { $info.HasFirmwareKey = $true }
+    } catch { }
     # Eine gemeinsame Abfrage statt zwei getrennter WMI-Aufrufe gegen
     # microsoftvolumeencryption — spart auf verschlüsselten Geräten bis zu 5 s.
     $bitlocker = Get-WzBitLockerInfo

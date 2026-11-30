@@ -57,6 +57,12 @@
                                 <TextBlock Text="{DynamicResource L.nav.diagnostics}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
+                        <Button Name="NavToolbox" Tag="Toolbox" Style="{DynamicResource WzNavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE90F;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Width="24" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource L.nav.toolbox}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
 
                         <TextBlock Text="{DynamicResource L.nav.groupOptimize}" Style="{DynamicResource WzEyebrow}" Margin="14,16,0,6" />
                         <Button Name="NavOptimizer" Tag="Optimizer" Style="{DynamicResource WzNavButton}">
@@ -71,16 +77,16 @@
                                 <TextBlock Text="{DynamicResource L.nav.aiRemoval}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-                        <Button Name="NavCleanup" Tag="Cleanup" Style="{DynamicResource WzNavButton}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE74D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Width="24" VerticalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource L.nav.cleanup}" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
                         <Button Name="NavAutostart" Tag="Autostart" Style="{DynamicResource WzNavButton}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE7E8;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Width="24" VerticalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource L.nav.autostart}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Name="NavCleanup" Tag="Cleanup" Style="{DynamicResource WzNavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE74D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Width="24" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource L.nav.cleanup}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
 
@@ -91,16 +97,16 @@
                                 <TextBlock Text="{DynamicResource L.nav.apps}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-                        <Button Name="NavUninstall" Tag="Uninstall" Style="{DynamicResource WzNavButton}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE711;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Width="24" VerticalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource L.nav.uninstall}" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
                         <Button Name="NavOffice" Tag="Office" Style="{DynamicResource WzNavButton}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE8A5;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Width="24" VerticalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource L.nav.office}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Name="NavUninstall" Tag="Uninstall" Style="{DynamicResource WzNavButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE711;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Width="24" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource L.nav.uninstall}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
 
@@ -125,12 +131,6 @@
                         </Button>
 
                         <TextBlock Text="{DynamicResource L.nav.groupTools}" Style="{DynamicResource WzEyebrow}" Margin="14,16,0,6" />
-                        <Button Name="NavToolbox" Tag="Toolbox" Style="{DynamicResource WzNavButton}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE90F;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Width="24" VerticalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource L.nav.toolbox}" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
                         <Button Name="NavProtocol" Tag="Protocol" Style="{DynamicResource WzNavButton}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE7C3;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" Width="24" VerticalAlignment="Center" />

@@ -4,9 +4,11 @@
 
 function Initialize-WzDashboardPage {
     $syncHash.DashBtnDiagnose.Add_Click({ Show-WzPage -Id 'Diagnostics' })
+    $syncHash.DashBtnToolbox.Add_Click({ Show-WzPage -Id 'Toolbox' })
     $syncHash.DashBtnCleanup.Add_Click({ Show-WzPage -Id 'Cleanup' })
     $syncHash.DashBtnOptimize.Add_Click({ Show-WzPage -Id 'Optimizer' })
     $syncHash.DashBtnAi.Add_Click({ Show-WzPage -Id 'AiRemoval' })
+    $syncHash.DashBtnApps.Add_Click({ Show-WzPage -Id 'Apps' })
     $syncHash.DashBtnRefresh.Add_Click({ Update-WzDashboardPage -Force })
     $syncHash.DashBtnSnapshotSave.Add_Click({ Start-WzSnapshotSave })
     $syncHash.DashBtnSnapshotCompare.Add_Click({ Start-WzSnapshotCompare })
@@ -268,6 +270,11 @@ function Write-WzDashboardSecurity {
     $rows.Children.Clear()
     [void]$rows.Children.Add((New-WzInfoRow (Get-WzText 'dash.lblActivation') $Security.Activation `
         -Kind $(if ($activationOk) { 'ok' } else { 'warn' })))
+    if ($Security.PSObject.Properties['HasFirmwareKey']) {
+        $fwText = if ($Security.HasFirmwareKey) { Get-WzText 'dash.firmwareKeyPresent' } else { Get-WzText 'dash.firmwareKeyNone' }
+        [void]$rows.Children.Add((New-WzInfoRow (Get-WzText 'dash.lblFirmwareKey') $fwText `
+            -Kind $(if ($Security.HasFirmwareKey) { 'ok' } else { 'normal' })))
+    }
     [void]$rows.Children.Add((New-WzInfoRow (Get-WzText 'dash.lblBitLocker') $Security.BitLocker))
     [void]$rows.Children.Add((New-WzInfoRow (Get-WzText 'dash.lblDefender') $Security.Defender `
         -Kind $(if ($Security.DefenderOk) { 'ok' } else { 'warn' })))
@@ -294,8 +301,11 @@ function Write-WzDashboardNotices {
     $notices = $syncHash.DashNotices
     $notices.Items.Clear()
     if ($Info.PendingReboot) {
-        [void]$notices.Items.Add((New-WzNotice -Kind 'warn' `
-            -Text (Get-WzText 'dash.noticeReboot' @{ grund = $Info.PendingReboot })))
+        $rebootNotice = New-WzNotice -Kind 'warn' `
+            -Text ((Get-WzText 'dash.noticeReboot' @{ grund = $Info.PendingReboot }) + ' ' + (Get-WzText 'dash.noticeRebootClick'))
+        $rebootNotice.Cursor = [Windows.Input.Cursors]::Hand
+        $rebootNotice.Add_MouseLeftButtonUp({ Start-WzRebootConfirm })
+        [void]$notices.Items.Add($rebootNotice)
     }
     if ($syncHash.WriteBlocked -or -not (Test-WzWritableRoot)) {
         # Auf einem schreibgeschützten Stick läuft WinZii weiter, kann aber weder
@@ -327,6 +337,23 @@ function Write-WzDashboardNotices {
             if ($recommendation.Id -eq 'reboot') { continue }
             $kind = if ($recommendation.Kind -eq 'err') { 'error' } else { $recommendation.Kind }
             [void]$notices.Items.Add((New-WzNotice -Kind $kind -Text $recommendation.Text))
+        }
+    }
+}
+
+function Start-WzRebootConfirm {
+    $answer = Show-WzConfirm -Title (Get-WzText 'dash.rebootTitle') `
+        -Message (Get-WzText 'dash.rebootMessage') `
+        -ConfirmText (Get-WzText 'dash.btnRebootNow') -Danger
+    if (-not $answer.Confirmed) { return }
+
+    Invoke-WzTask -Name (Get-WzText 'dash.rebootTitle') -ScriptBlock {
+        Invoke-WzReboot
+    } -OnComplete {
+        param($result)
+        if (-not $result) { return }
+        if (-not $result.Success -or $syncHash.DryRun) {
+            Show-WzInfo -Title (Get-WzText 'dash.rebootTitle') -Message $result.Summary
         }
     }
 }

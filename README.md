@@ -11,7 +11,7 @@ Vom USB-Stick starten, aufräumen, optimieren, reparieren — ohne Installation,
 
 <sub>A Windows maintenance toolkit for IT technicians. Fully bilingual German/English — interface, dialogs, log and reports.</sub>
 
-![Version](https://img.shields.io/badge/Version-0.8.0-00d4ff?labelColor=0a0a0f&style=flat-square)
+![Version](https://img.shields.io/badge/Version-0.8.1-00d4ff?labelColor=0a0a0f&style=flat-square)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-00d4ff?labelColor=0a0a0f&style=flat-square)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-00d4ff?labelColor=0a0a0f&style=flat-square)
 ![Installation](https://img.shields.io/badge/Installation-keine-00d4ff?labelColor=0a0a0f&style=flat-square)
@@ -26,19 +26,19 @@ Vom USB-Stick starten, aufräumen, optimieren, reparieren — ohne Installation,
 
 | Bereich | Was es tut |
 | --- | --- |
-| **Dashboard** | Windows-Version, Hardware, Grafik, Bildschirme, BIOS, RAM-Steckplätze und (auf Laptops) Akkuzustand samt Verschleiß, Kapazität, Ladestand und Zyklen, dazu Aktivierung, BitLocker, Virenschutz, Datenträger, Netzwerk und Momentaufnahme-Vergleich — alles auf einen Blick, inklusive Klick-Sprung zu zurückgedrehten Optimierungen. |
-| **Diagnose** | Wertet die Ereignisprotokolle aus und übersetzt sie in Klartext: was passiert ist, was es bedeutet, was zu tun ist. Dazu Bluescreen-Stoppcodes, Datenträgerzustand, 1-Klick-**Akkubericht** (`powercfg /batteryreport`) und die Werkzeuge sfc, DISM und chkdsk mit Live-Ausgabe in der Konsole. Der **Belastungstest** lastet Rechenwerk, Speicher und Datenträger aus und findet, was im Leerlauf unsichtbar bleibt: eine Kühlung am Ende, an der der Takt einbricht. |
-| **Optimierung** | 48 Eingriffe für Geschwindigkeit, Telemetrie, Datenschutz und Sicherheit (insgesamt 58 mit KI-Entfernung). Jeder mit Begründung, jeder einzeln zurücknehmbar — mit 1-Klick-Voreinstellungen (**Empfohlen**, **Maximal schlank**, **Nur Telemetrie**), Live-Suche, Filter für noch offene Punkte und direktem Explorer-Neustart. |
+| **Dashboard** | Windows-Version, Hardware, Grafik, Bildschirme, BIOS, RAM-Steckplätze und (auf Laptops) Akkuzustand samt Verschleiß, Kapazität, Ladestand und Zyklen, dazu Aktivierung, UEFI-Schlüssel-Erkennung, BitLocker, Virenschutz, Datenträger, Netzwerk, Klick-Neustart bei ausstehendem Reboot und Momentaufnahme-Vergleich — alles auf einen Blick, inklusive Klick-Sprung zu zurückgedrehten Optimierungen. |
+| **Diagnose** | Reine Bestandsaufnahme ohne Systemeingriffe: Wertet die Ereignisprotokolle aus und übersetzt sie in Klartext (was passiert ist, was es bedeutet, was zu tun ist). Dazu Startdauer, Zuverlässigkeitsverlauf, Bluescreen-Stoppcodes, Datenträgerzustand, 1-Klick-**Akkubericht** (`powercfg /batteryreport`) und **Energiebericht** (`powercfg /energy`). Der **Belastungstest** lastet Rechenwerk, Speicher und Datenträger aus und findet, was im Leerlauf unsichtbar bleibt: eine Kühlung am Ende, an der der Takt einbricht. |
+| **Reparatur** | Misst erst, wo es klemmt (Netzwerkkarte, IP, Router, Namensauflösung, Internet), und bietet direkt die passende 1-Klick-Behebung an. DNS-Wechsel aktiviert unter Windows 11 automatisch verschlüsseltes **DNS-over-HTTPS (DoH)**. Dazu Systemdatei- & Dateisystemreparatur (**sfc, DISM, chkdsk** mit Live-Konsole), Windows-Update-Zwischenspeicher, Druckwarteschlange, **Store-Cache-Reset**, **Icon-Cache-Neuaufbau**, Virenschnellprüfung, Wiederherstellungspunkt, automatischer Zeitabgleich, Windows-Aktivierung aus der UEFI-Firmware und **Neustart direkt ins UEFI/BIOS**. |
+| **Optimierung** | 53 Eingriffe für Geschwindigkeit, Telemetrie, Datenschutz und Sicherheit (insgesamt 63 mit KI-Entfernung), nach Empfehlung und Risiko sortiert. Jeder mit Begründung, jeder einzeln zurücknehmbar — mit 1-Klick-Voreinstellungen (**Empfohlen**, **Maximal schlank**, **Nur Telemetrie**), Live-Suche, Filter für noch offene Punkte und direktem Explorer-Neustart. |
 | **KI-Entfernung** | Findet Copilot, Recall und Click to Do — sperrt sie per Richtlinie oder entfernt sie ganz. Die Sperren wirken auch vorbeugend gegen Funktionsupdates. |
-| **Bereinigung** | Zeigt erst, wo wie viel Platz liegt (Zwischenspeicher, Update-Reste, Browser-Caches inkl. Brave, Windows.old), dann wird gezielt gelöscht. Persönliche Dateien sind ausgeschlossen. |
-| **Programme** | 60 Programme über winget mit Live-Suche, darunter eine Rubrik **Sicherheit** (Zweitmeinung, Aufräumen nach einem Befall, Schutz danach), mit Nachinstallation von winget selbst für LTSC-Systeme. Dazu die andere Hälfte: Was **schon installiert, aber veraltet** ist, wird auf Klick gemessen und aktualisiert. |
-| **Deinstallieren** | Installierte Programme blitzschnell suchen, sortieren (Name, Größe, Datum) und still entfernen — und danach die Reste, die der Deinstallierer liegen lässt: Installationsordner, Startmenü-Einträge, eigene Registry-Schlüssel. Die Funde stehen mit Größe im Dialog, entfernt wird erst nach Bestätigung, Schlüssel vorher als `.reg` gesichert. |
+| **Autostart** | Zeigt alles, was beim Anmelden mitstartet, samt Herausgeber (auch für Verknüpfungen). Abschalten statt löschen, jederzeit umkehrbar. |
+| **Bereinigung** | Zeigt erst, wo wie viel Platz liegt (Zwischenspeicher, Update-Reste, DirectX-/GPU-Shader-Caches, Browser-Caches inkl. Brave, Vivaldi, Opera & LibreWolf, Windows.old), dann wird gezielt gelöscht. Persönliche Dateien sind ausgeschlossen. |
+| **Programme** | 76 geprüfte Programme über winget (inkl. PDF24, Bitwarden, LocalSend, NanaZip, CPU-Z, GPU-Z, DDU, UniGetUI, Hasleo Backup, VC++ x86/x64, DirectX) mit Live-Suche direkt über dem Katalog sowie Nachinstallation von winget selbst für LTSC-Systeme. Dazu ganz oben die andere Hälfte: Was **schon installiert, aber veraltet** ist, wird auf Klick gemessen und aktualisiert. |
 | **Office** | Microsoft 365, Office LTSC 2024 und 2021 über das offizielle Bereitstellungswerkzeug — auf Wunsch komplett offline vom Stick. Dazu LibreOffice. |
+| **Deinstallieren** | Installierte Programme blitzschnell suchen, sortieren (Name, Größe, Datum) und still entfernen — samt sicherer Restesuche (Installationsordner, Startmenü, Registry mit `.reg`-Backup). Darunter die **Entfernung vorinstallierter Windows-Apps (Bloatware)** inkl. 1-Klick-Auswahl sicherer Pakete. |
 | **Daten** | Beantwortet vor der Neuinstallation: Was muss gesichert werden? Profilgrößen je Konto, wann ein Konto zuletzt benutzt wurde, Outlook-Dateien, Browser-Profile, Drucker, Netzlaufwerke, Produktschlüssel. Warnt nicht nur vor OneDrive-Platzhaltern, die im Explorer wie Dateien aussehen und leer sind, sondern lädt sie auf Wunsch herunter und wartet auf den Abschluss. Exportiert Lesezeichen, WLAN-Zugänge, Geräteliste und BitLocker-Schlüssel — und kopiert die persönlichen Ordner mit robocopy (`/MT:8`) auf eine externe Platte, ohne an der Quelle etwas zu löschen. |
 | **Zurückspielen** | Die andere Hälfte des Datenumzugs: WLAN-Netze, Lesezeichen, Drucker und Netzlaufwerke aus einer Sicherung wieder anlegen — auch aus der eines anderen Rechners. Zeigt vorher, was passt und was nicht: fehlende Druckertreiber, Browser-Profile, die es hier nicht gibt, und WLAN-Netze, die ohne Schlüssel gesichert wurden. |
 | **Treiber** | Geräte mit Fehlercode im Klartext statt als Nummer. Treiberbestand nach Alter sortiert — bei Bluescreens der schnellste Weg zum Verdächtigen. Treiber auf den Stick sichern und nach dem Neuaufsetzen in einem Rutsch zurückspielen. Und sie **beschaffen** — in Stufen: Windows Update, dann das stille Kommandozeilenwerkzeug von Dell, Lenovo oder HP, und für Geräte, die dann immer noch ohne Treiber dastehen, der Microsoft Update-Katalog über die Hardware-Kennung. |
-| **Autostart** | Zeigt alles, was beim Anmelden mitstartet, samt Herausgeber (auch für Verknüpfungen). Abschalten statt löschen, jederzeit umkehrbar. |
-| **Reparatur** | Misst erst, wo es klemmt (Netzwerkkarte, IP, Router, Namensauflösung, Internet), und bietet direkt die passende 1-Klick-Behebung an. Dazu automatischer Zeitabgleich, Windows-Aktivierung aus der UEFI-Firmware, Windows-Update-Zwischenspeicher leeren, Druckwarteschlange befreien, Virenschnellprüfung und vorinstallierte Apps (inkl. Teams/Xbox) entfernen. |
 | **Protokoll** | Jeder Schritt wird vollautomatisch mitgeschrieben — ohne Formulare oder manuelle Eingaben. Übersicht der Sitzung mit Kennzahlen, Sitzungsverlauf sowie Export als druckoptimierter HTML-Bericht oder schlichtes Textprotokoll. |
 
 ---
@@ -54,7 +54,7 @@ Das war alles. WinZii braucht keine Installation, keine Laufzeitumgebung und kei
 > **Windows meldet sich mit einem blauen Hinweis?**
 > Auf »Weitere Informationen« und dann »Trotzdem ausführen« klicken. Der Hinweis erscheint bei jeder Datei aus dem Internet, die nicht kostenpflichtig signiert wurde. Zu jedem Release gehört eine SHA256-Prüfsumme — damit lässt sich das Archiv vor dem Entpacken abgleichen:
 > ```powershell
-> Get-FileHash .\WinZii-0.8.0.zip -Algorithm SHA256
+> Get-FileHash .\WinZii-0.8.1.zip -Algorithm SHA256
 > ```
 
 **Voraussetzungen:** Windows 10 oder 11 mit Administratorrechten. PowerShell 5.1 und .NET Framework sind in Windows enthalten.
@@ -89,7 +89,7 @@ Ehrlich gesagt, damit niemand böse überrascht wird: WinZii wurde auf **einem**
 
 | Bereich | Stand |
 | --- | --- |
-| **Windows 10** | Die Versionsweiche greift (47 Einträge für beide Systeme, 10 nur für Windows 11, 1 nur für Windows 10), aber es lief dort nie ein vollständiger Durchlauf. |
+| **Windows 10** | Die Versionsweiche greift (51 Einträge für beide Systeme, 11 nur für Windows 11, 1 nur für Windows 10), aber es lief dort nie ein vollständiger Durchlauf. |
 | **Nicht-deutsches Windows** | Alle nicht-interaktiven Prüfwerkzeuge laufen beim Release-Workflow auf einem **englischen** Windows-Server; `Test-Parsers.ps1` deckt deutsche **und** englische Wortlaute ab. Ungeprüft bleibt, was echte Windows-Werkzeuge auf einem produktiven fremdsprachigen Rechner zurückgeben (`sfc`, `DISM`, `chkdsk`, `manage-bde`). Dafür ist Punkt 13 der Abnahme da. |
 | **Akku** | Auf dem Notebook geprüft: Verschleiß, Kapazität und Ladestand werden nur auf Geräten mit Akku gemessen und im Dashboard angezeigt; Desktops bleiben frei von Akkuzeilen. |
 | **WLAN** | Verbindungsprüfung, Internetzugang und seit 0.5.1 auch Downloads über WLAN geprüft, ohne Kabel im Gerät: 93 MB in 32 s, eine Installation über winget mitsamt Nachprüfung, und ein Fehlschlag lässt nichts Halbfertiges liegen. |
@@ -122,11 +122,11 @@ Dunkles Design im haZii-Stil, deutsch oder englisch, mit mitlaufender, größenv
 Vierzehn Seiten in fünf Gruppen, erreichbar auch über die Suche in der Kopfzeile (**Strg+K**):
 
 ```
-// SYSTEM        Dashboard · Diagnose
-// OPTIMIEREN    Optimierung · KI-Entfernung · Bereinigung · Autostart
-// SOFTWARE      Programme · Deinstallieren · Office
+// SYSTEM        Dashboard · Diagnose · Reparatur
+// OPTIMIEREN    Optimierung · KI-Entfernung · Autostart · Bereinigung
+// SOFTWARE      Programme · Office · Deinstallieren
 // ÜBERNEHMEN    Daten · Zurückspielen · Treiber
-// WERKZEUGE     Reparatur · Protokoll
+// ABSCHLUSS     Protokoll
 ```
 
 ---

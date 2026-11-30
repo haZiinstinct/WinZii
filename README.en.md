@@ -11,7 +11,7 @@ Run it from a USB stick: clean up, optimize, repair — no installation, no acco
 
 <sub>**Fully bilingual, German and English** — interface, dialogs, log and reports. The language button sits at the bottom of the sidebar and takes effect immediately, including for values that were already measured.</sub>
 
-![Version](https://img.shields.io/badge/Version-0.8.0-00d4ff?labelColor=0a0a0f&style=flat-square)
+![Version](https://img.shields.io/badge/Version-0.8.1-00d4ff?labelColor=0a0a0f&style=flat-square)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-00d4ff?labelColor=0a0a0f&style=flat-square)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-00d4ff?labelColor=0a0a0f&style=flat-square)
 ![Install](https://img.shields.io/badge/Install-none-00d4ff?labelColor=0a0a0f&style=flat-square)
@@ -26,19 +26,19 @@ Run it from a USB stick: clean up, optimize, repair — no installation, no acco
 
 | Area | What it does |
 | --- | --- |
-| **Dashboard** | Windows version, hardware, GPU, monitors, BIOS, RAM slots and (on laptops) battery health including wear, capacity, charge state and cycle count, plus activation, BitLocker, antivirus, disks, network and snapshot comparison — everything at a glance, including one-click selection of reverted tweaks. |
-| **Diagnostics** | Reads the event logs and translates them into plain language: what happened, what it means, what to do. Plus bluescreen stop codes, disk health, one-click **battery report** (`powercfg /batteryreport`), and the sfc, DISM and chkdsk tools with live console streaming. The **stress test** loads processor, memory and drive and finds what stays invisible at idle: cooling at its end, where the clock collapses. |
-| **Optimization** | 48 tweaks for speed, telemetry, privacy and security (58 total with AI removal). Each one explained, each one individually reversible — with one-click presets (**Recommended**, **Maximum lean**, **Telemetry only**), live search, filter for pending items and direct Explorer restart. |
+| **Dashboard** | Windows version, hardware, GPU, monitors, BIOS, RAM slots and (on laptops) battery health including wear, capacity, charge state and cycle count, plus activation, UEFI key detection, BitLocker, antivirus, disks, network, one-click reboot notice when a restart is pending, and snapshot comparison — everything at a glance, including one-click selection of reverted tweaks. |
+| **Diagnostics** | Pure read-only analysis without system changes: reads the event logs and translates them into plain language (what happened, what it means, what to do). Plus boot time, reliability history, bluescreen stop codes, disk health, one-click **battery report** (`powercfg /batteryreport`) and **energy report** (`powercfg /energy`). The **stress test** loads processor, memory and drive and finds what stays invisible at idle: cooling at its end, where the clock collapses. |
+| **Repair** | Measures first where the problem sits (adapter, IP, router, DNS, internet), then offers the matching one-click fix right away. DNS switching automatically enables encrypted **DNS-over-HTTPS (DoH)** on Windows 11. Plus system & disk repair (**sfc, DISM, chkdsk** with live console streaming), Windows Update cache reset, print queue flush, **Store cache reset**, **icon cache rebuild**, quick virus scan, restore point, automatic clock sync, UEFI firmware Windows activation and **reboot straight to UEFI/BIOS**. |
+| **Optimization** | 53 tweaks for speed, telemetry, privacy and security (63 total with AI removal), ordered by recommendation and risk. Each one explained, each one individually reversible — with one-click presets (**Recommended**, **Maximum lean**, **Telemetry only**), live search, filter for pending items and direct Explorer restart. |
 | **AI removal** | Finds Copilot, Recall and Click to Do — blocks them by policy or removes them entirely. The blocks also act preventively against feature updates. |
-| **Cleanup** | First shows where the space went (caches, update leftovers, browser caches incl. Brave, Windows.old), then deletes selectively. Personal files are excluded. |
-| **Programs** | 60 programs via winget with live search, including a **security** section (second opinion, cleanup after an infection, protection afterwards), including bootstrapping winget itself on LTSC systems. Plus the other half: whatever is **already installed but outdated** is measured on demand and updated on request. |
-| **Uninstall** | Instantly searches, sorts (name, size, date) and silently uninstalls installed programs — and then hunts down what the uninstaller left behind: the install folder, Start menu entries, the program's own registry keys. Findings are listed with their size, nothing is removed without confirmation, and keys are exported to `.reg` first. |
+| **Autostart** | Shows everything that starts at sign-in, with publisher (including shortcut targets). Disable instead of delete — reversible at any time. |
+| **Cleanup** | First shows where the space went (caches, update leftovers, DirectX/GPU shader caches, browser caches incl. Brave, Vivaldi, Opera & LibreWolf, Windows.old), then deletes selectively. Personal files are excluded. |
+| **Programs** | 76 verified programs via winget (incl. PDF24, Bitwarden, LocalSend, NanaZip, CPU-Z, GPU-Z, DDU, UniGetUI, Hasleo Backup, VC++ x86/x64, DirectX) with live search right above the catalog, plus bootstrapping winget itself on LTSC systems. Right at the top: whatever is **already installed but outdated** is measured on demand and updated on request. |
 | **Office** | Microsoft 365, Office LTSC 2024 and 2021 via the official Deployment Tool — fully offline from the stick if you want. Plus LibreOffice. |
+| **Uninstall** | Instantly searches, sorts (name, size, date) and silently uninstalls installed programs — with safe leftover cleanup (install folder, Start menu, registry with `.reg` backup). Right below: **preinstalled Windows app (bloatware) removal** with one-click safe selection. |
 | **Data** | Answers the question before every reinstall: what needs backing up? Profile sizes per account, when an account was last used, Outlook data files, browser profiles, printers, network drives, product keys. Does more than warn about OneDrive placeholders that look like files in Explorer but are empty — it can download them and wait for completion. Exports bookmarks, Wi-Fi credentials, the device list and BitLocker keys, and copies the personal folders to an external drive with robocopy (`/MT:8`), never deleting anything at the source. |
 | **Restore** | The other half of the data migration: re-create Wi-Fi networks, bookmarks, printers and network drives from a backup — including one taken on a different machine. Shows up front what fits and what does not: missing printer drivers, browser profiles that do not exist here, and Wi-Fi networks that were saved without their key. |
 | **Drivers** | Devices with error codes in plain language instead of numbers. Driver inventory sorted by age — the fastest route to a suspect after bluescreens. Back up drivers to the stick and restore them in one go after reinstalling. And **obtain** them — in stages: Windows Update, then the silent command line of Dell, Lenovo or HP, and for devices still left without a driver, the Microsoft Update Catalog by hardware ID. |
-| **Autostart** | Shows everything that starts at sign-in, with publisher (including shortcut targets). Disable instead of delete — reversible at any time. |
-| **Repair** | Measures first where the problem sits (adapter, IP, router, DNS, internet), then offers the matching one-click fix right away. Plus automatic clock sync, UEFI firmware Windows activation, Windows Update cache reset, print queue flush, quick virus scan and preinstalled app removal (incl. Teams/Xbox). |
 | **Protocol** | Every step is recorded automatically — no forms, no manual typing. Session KPI summary, session history, plus export as a print-ready HTML report or plain-text log. |
 
 ---
@@ -54,7 +54,7 @@ That is all. WinZii needs no installation, no runtime, no particular drive lette
 > **Windows shows a blue SmartScreen warning?**
 > Click "More info" and then "Run anyway". The warning appears for any unsigned file downloaded from the internet. Every release ships a SHA256 checksum so you can verify the archive before extracting:
 > ```powershell
-> Get-FileHash .\WinZii-0.8.0.zip -Algorithm SHA256
+> Get-FileHash .\WinZii-0.8.1.zip -Algorithm SHA256
 > ```
 
 **Requirements:** Windows 10 or 11 with administrator rights. PowerShell 5.1 and .NET Framework ship with Windows.
@@ -89,7 +89,7 @@ To be blunt, so nobody gets surprised: WinZii was developed on **one** machine �
 
 | Area | Status |
 | --- | --- |
-| **Windows 10** | The version switch works (47 tweaks for both systems, 10 Windows-11-only, 1 Windows-10-only), but a full run never happened there. |
+| **Windows 10** | The version switch works (51 tweaks for both systems, 11 Windows-11-only, 1 Windows-10-only), but a full run never happened there. |
 | **Non-German Windows** | Every non-interactive check runs on an **English** Windows server during the release workflow, and `Test-Parsers.ps1` covers real German **and** English output. What remains untested is what real Windows tools return on a live non-German machine (`sfc`, `DISM`, `chkdsk`, `manage-bde`). Point 13 of the acceptance list covers it. |
 | **Battery** | Verified on the notebook: wear, capacity and charge state are measured and shown on the dashboard only on battery-powered devices; desktops stay completely free of battery rows. |
 | **Wi-Fi** | Connection check, internet access and, since 0.5.1, downloads verified over Wi-Fi with no cable in the machine: 93 MB in 32 s, an install through winget including the follow-up check, and a failed download leaves nothing half-finished behind. |
@@ -122,11 +122,11 @@ Dark theme in the haZii style, German or English, with a resizable live-streamin
 Fourteen pages in five groups, also reachable through the header search (**Ctrl+K**):
 
 ```
-// SYSTEM        Dashboard · Diagnostics
-// OPTIMIZE      Optimization · AI removal · Cleanup · Autostart
-// SOFTWARE      Programs · Uninstall · Office
+// SYSTEM        Dashboard · Diagnostics · Repair
+// OPTIMIZE      Optimization · AI removal · Autostart · Cleanup
+// SOFTWARE      Programs · Office · Uninstall
 // TAKE OVER     Data · Restore · Drivers
-// TOOLS         Repair · Protocol
+// WRAP-UP       Protocol
 ```
 
 ---

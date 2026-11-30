@@ -5,6 +5,8 @@ Alle nennenswerten Änderungen an WinZii. Die Fassungen folgen
 
 ## [Unveröffentlicht]
 
+## [0.8.1] — 2026-11-30
+
 ### Neu
 
 - **Akku-Check für Laptops wieder an Bord — und erweitert:** Das Dashboard
@@ -13,8 +15,46 @@ Alle nennenswerten Änderungen an WinZii. Die Fassungen folgen
   Netzbetrieb / voll) sowie die Ladezyklen (`BatteryCycleCount` bzw.
   Fallback über `powercfg /batteryreport`). Desktops ohne Akku bleiben
   vollständig unberührt. Ab 40 % Verschleiß erscheint ein Hinweis auf dem
-  Dashboard; auf der Diagnose-Seite öffnet der Knopf **»Akkubericht«** per
-  1-Klick den ausführlichen Windows-Akkubericht.
+  Dashboard; auf der Diagnose-Seite öffnet **»Akkubericht«** per 1-Klick den
+  ausführlichen Windows-Akkubericht.
+- **Energie-Effizienzbericht (`powercfg /energy`, 60 s)** direkt auf der
+  Diagnose-Seite neben dem Akkubericht — erkennt Stromfresser und Treiber,
+  die den Standby blockieren.
+- **Neue 1-Klick-Reparaturen & Komfortfunktionen:**
+  - **DNS-over-HTTPS (DoH):** Beim Wechsel auf Cloudflare, Quad9 oder Google
+    aktiviert WinZii unter Windows 11 automatisch verschlüsseltes DoH (mit
+    sicherem UDP-Fallback).
+  - **Store-Cache zurücksetzen** (`Reset-WzStoreCache`, still ohne Store-Pop-up)
+    und **Icon-Cache neu aufbauen** (`Repair-WzIconCache`) in der Reparatur.
+  - **In UEFI / BIOS neu starten** (`shutdown /r /fw`) in der Reparatur sowie
+    klickbarer **Neustart-Hinweis** direkt im Dashboard bei ausstehendem Reboot.
+  - **UEFI-Schlüssel-Erkennung** direkt in der Dashboard-Sicherheitskarte.
+- **Fünf neue Optimierungen** (jetzt 53 in Optimierung, 63 gesamt): Lange
+  Dateipfade > 260 Zeichen (`perf-long-paths`), Windows-11-Taskleiste
+  linksbündig (`perf-win11-taskbar-left`), Mausbeschleunigung abschalten
+  (`perf-mouse-accel-off`), NumLock beim Start (`perf-numlock-boot`),
+  versteckte Dateien im Explorer anzeigen (`perf-show-hidden`).
+- **Vier neue Bereinigungsziele** (jetzt 21): DirectX-/NVIDIA-/AMD-Shader-Cache
+  sowie Browser-Caches für Vivaldi, Opera / Opera GX und LibreWolf.
+- **Sechzehn geprüfte Programme in `apps.json` ergänzt** (jetzt 76): PDF24
+  Creator, Bitwarden, LocalSend, NanaZip, LibreWolf, Vivaldi, CPU-Z, GPU-Z,
+  Display Driver Uninstaller (DDU), UniGetUI, Hasleo Backup Suite, Visual C++
+  2015–2022 (x86), DirectX End-User Runtime, Greenshot, Discord und Spotify.
+
+### Geändert
+
+- **Navigation und Seiten klar nach Techniker-Ablauf neu sortiert:**
+  - `Diagnose` ist jetzt zu 100 % reine Bestandsaufnahme (Nur-Lesen); `sfc`,
+    `DISM` und `chkdsk` sitzen gebündelt auf der **Reparatur**-Seite direkt
+    unter `// SYSTEM` (`Dashboard · Diagnose · Reparatur`).
+  - **Bloatware-Entfernung** zieht aus `Reparatur` auf **Deinstallieren**
+    (Software-Entfernung an einem Ort) und bekommt den 1-Klick-Chip
+    **»sichere wählen«** für unstrittige Pakete.
+  - Auf **Programme** sitzt die Suche jetzt direkt über dem Katalog (die
+    Upgrade-Karte steht sauber darüber); im **Dashboard** kamen Schnellzugriffe
+    für *Reparatur* und *Programme* hinzu.
+  - In `tweaks.json` stehen empfohlene, risikoarme Tweaks jetzt in jeder
+    Kategorie ganz oben, optionale und risikoreichere darunter.
 
 ## [0.8.0] — 2026-11-27
 

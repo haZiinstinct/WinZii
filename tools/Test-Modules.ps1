@@ -114,12 +114,19 @@ $erweitert = @(Get-WzBloatwareList -Level 'extended')
 Write-Check 'Taschenrechner ist nie Ballast' (@($erweitert | Where-Object { $_.Name -eq 'Microsoft.WindowsCalculator' }).Count -eq 0)
 Write-Check 'erweitert umfasst unstrittig' ($erweitert.Count -ge $sicher.Count) "$($sicher.Count) / $($erweitert.Count)"
 Write-Check 'Treffer tragen Anzeigenamen und Paketnamen' (@($erweitert | Where-Object { -not $_.DisplayName -or -not $_.FullName }).Count -eq 0)
+$bing = @($erweitert | Where-Object { $_.Name -eq 'Microsoft.BingNews' }) | Select-Object -First 1
+$xbox = @($erweitert | Where-Object { $_.Name -eq 'Microsoft.XboxApp' }) | Select-Object -First 1
+Write-Check 'Bloatware markiert sichere vs. erweiterte Pakete' ($bing.IsSafe -eq $true -and $xbox.IsSafe -eq $false)
 $script:WzAppxCache = $null
 
-# DNS-Sicherung im Testmodus: liest, schreibt aber nichts
+# Reparatur-Helfer im Testmodus: nichts anfassen, sauber melden
 $syncHash.DryRun = $true
 $dns = Save-WzDnsState
 Write-Check 'DNS-Sicherung schreibt im Testmodus nichts' ($dns -eq '')
+Write-Check 'Store-Reset greift im Testmodus nicht ein' (Reset-WzStoreCache).Success
+Write-Check 'Icon-Cache-Repair greift im Testmodus nicht ein' (Repair-WzIconCache).Success
+Write-Check 'UEFI-Neustart greift im Testmodus nicht ein' (Invoke-WzReboot -ToFirmware).Success
+Write-Check 'Normaler Neustart greift im Testmodus nicht ein' (Invoke-WzReboot).Success
 $syncHash.DryRun = $false
 
 # --- Autostart ---------------------------------------------------------------
