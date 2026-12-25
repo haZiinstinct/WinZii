@@ -1,6 +1,6 @@
 ﻿# Dev-Werkzeug: erzeugt assets\winzii.ico im haZii-Design.
 # Ein dunkles, abgerundetes Quadrat mit cyanfarbenem Z — angelehnt an das
-# hZ-Zeichen von hazii.org.
+# hZ-Zeichen von hazii.de.
 [CmdletBinding()]
 param()
 

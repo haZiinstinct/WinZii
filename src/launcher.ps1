@@ -58,7 +58,7 @@ Write-Host ''
 Write-Host '  WinZii' -ForegroundColor Cyan -NoNewline
 Write-Host " — $(Get-BootText 'tagline')" -ForegroundColor DarkGray
 Write-Host '  // code: ' -ForegroundColor DarkGray -NoNewline
-Write-Host 'haZii.org' -ForegroundColor Cyan
+Write-Host 'haZii.de' -ForegroundColor Cyan
 Write-Host ''
 
 # --- Vorbedingungen -------------------------------------------------------

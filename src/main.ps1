@@ -299,12 +299,12 @@ $syncHash.LanguagePicker.Add_Click({ Show-WzLanguageChooser })
 
 # --- haZii-Credit ---------------------------------------------------------
 $syncHash.HaziiBadge.Add_MouseLeftButtonUp({
-    Start-Process 'https://hazii.org'
+    Start-Process 'https://hazii.de'
 })
 $syncHash.HaziiBadge.Add_KeyDown({
     param($sender, $eventArgs)
     if ($eventArgs.Key -eq [Windows.Input.Key]::Enter) {
-        Start-Process 'https://hazii.org'
+        Start-Process 'https://hazii.de'
         $eventArgs.Handled = $true
     }
 })

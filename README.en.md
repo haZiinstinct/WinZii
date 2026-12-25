@@ -209,6 +209,6 @@ The AI-removal techniques draw on [zoicware/RemoveWindowsAI](https://github.com/
 
 <div align="center">
 
-Built by haZii · `// code:` [**haZii.org**](https://hazii.org)
+Built by haZii · `// code:` [**haZii.de**](https://hazii.de)
 
 </div>

@@ -251,6 +251,6 @@ Die Techniken zur KI-Entfernung orientieren sich an [zoicware/RemoveWindowsAI](h
 
 <div align="center">
 
-Gebaut von haZii · `// code:` [**haZii.org**](https://hazii.org)
+Gebaut von haZii · `// code:` [**haZii.de**](https://hazii.de)
 
 </div>

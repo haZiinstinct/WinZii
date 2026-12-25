@@ -155,9 +155,9 @@
                                FontFamily="{DynamicResource WzFontMono}" FontSize="10.5"
                                Foreground="{DynamicResource WzTextFaint}" Margin="0,0,0,7" />
                     <TextBlock Name="HaziiBadge" FontFamily="{DynamicResource WzFontMono}" FontSize="11.5" Cursor="Hand"
-                               Focusable="True" KeyboardNavigation.IsTabStop="True" AutomationProperties.Name="hazii.org"
-                               ToolTip="https://hazii.org">
-                        <Run Text="// code:" Foreground="{DynamicResource WzTextDim}" /><Run Text=" " Foreground="{DynamicResource WzTextDim}" /><Run Text="ha" Foreground="{DynamicResource WzCyan}" FontWeight="Bold" /><Run Text="Z" Foreground="{DynamicResource WzTextBright}" FontWeight="Bold" /><Run Text="ii" Foreground="{DynamicResource WzCyan}" FontWeight="Bold" /><Run Text=".org" Foreground="{DynamicResource WzCyanDim}" FontWeight="Bold" />
+                               Focusable="True" KeyboardNavigation.IsTabStop="True" AutomationProperties.Name="hazii.de"
+                               ToolTip="https://hazii.de">
+                        <Run Text="// code:" Foreground="{DynamicResource WzTextDim}" /><Run Text=" " Foreground="{DynamicResource WzTextDim}" /><Run Text="ha" Foreground="{DynamicResource WzCyan}" FontWeight="Bold" /><Run Text="Z" Foreground="{DynamicResource WzTextBright}" FontWeight="Bold" /><Run Text="ii" Foreground="{DynamicResource WzCyan}" FontWeight="Bold" /><Run Text=".de" Foreground="{DynamicResource WzCyanDim}" FontWeight="Bold" />
                     </TextBlock>
                 </StackPanel>
             </Grid>
