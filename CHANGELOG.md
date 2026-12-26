@@ -1249,7 +1249,9 @@ Erste Fassung. Zehn Seiten: Dashboard, Diagnose, Optimierung, KI-Entfernung, Ber
 Programme, Office, Autostart, Reparatur, Protokoll. Portabel vom USB-Stick, ohne
 Installation, mit Wiederherstellungspunkt, Registry-Export, Undo-Datei und Testmodus.
 
-[Unveröffentlicht]: https://github.com/haZiinstinct/WinZii/compare/v0.7.0...HEAD
+[Unveröffentlicht]: https://github.com/haZiinstinct/WinZii/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/haZiinstinct/WinZii/compare/v0.8.0...v0.8.1
+[0.8.0]: https://github.com/haZiinstinct/WinZii/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/haZiinstinct/WinZii/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/haZiinstinct/WinZii/compare/v0.5.3...v0.6.0
 [0.5.3]: https://github.com/haZiinstinct/WinZii/compare/v0.5.2...v0.5.3
