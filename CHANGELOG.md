@@ -5,6 +5,20 @@ Alle nennenswerten Änderungen an WinZii. Die Fassungen folgen
 
 ## [Unveröffentlicht]
 
+## [0.8.2] — 2026-12-26
+
+### Geändert
+
+- WinZii verweist überall auf die neue Adresse **hazii.de**: im Programm, im
+  Bericht und in den Dokumenten.
+
+### Entfernt
+
+- Letzte Reste des Programme-Vorrats, der mit 0.8.0 entfallen ist: die
+  Ausstellerlisten im Programmkatalog und die zugehörige Prüfung. Programme
+  installiert WinZii immer online über winget. Der Office-Vorrat bleibt, er
+  funktioniert ohne Internet.
+
 ## [0.8.1] — 2026-11-30
 
 ### Neu
@@ -1250,6 +1264,7 @@ Programme, Office, Autostart, Reparatur, Protokoll. Portabel vom USB-Stick, ohne
 Installation, mit Wiederherstellungspunkt, Registry-Export, Undo-Datei und Testmodus.
 
 [Unveröffentlicht]: https://github.com/haZiinstinct/WinZii/compare/v0.8.1...HEAD
+[0.8.2]: https://github.com/haZiinstinct/WinZii/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/haZiinstinct/WinZii/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/haZiinstinct/WinZii/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/haZiinstinct/WinZii/compare/v0.6.0...v0.7.0
